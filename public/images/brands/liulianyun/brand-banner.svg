@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" fill="none" role="img" aria-label="榴莲云（LiuLianYun）品牌横幅图">
+  <defs>
+    <linearGradient id="ban-liulianyun" x1="0" y1="0" x2="1200" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141B12"/>
+      <stop offset="100%" stop-color="#24351E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="380" rx="20" fill="url(#ban-liulianyun)"/>
+  <g opacity="0.1" stroke="#84CC16" stroke-width="1">
+    <path d="M0 76H1200M0 152H1200M0 228H1200M0 304H1200"/>
+    <path d="M120 0V380M240 0V380M360 0V380M480 0V380M600 0V380M720 0V380M840 0V380M960 0V380M1080 0V380"/>
+  </g>
+  <g transform="translate(360,-30)">
+    
+        <g opacity="0.36" stroke="#84CC16" stroke-width="1.5" fill="none">
+          <polygon points="620,86 730,175 688,325 552,325 510,175" fill="#84CC16" fill-opacity="0.09"/>
+          <line x1="620" y1="86" x2="688" y2="325" stroke="#2DD4BF"/>
+          <line x1="620" y1="86" x2="552" y2="325"/>
+          <line x1="510" y1="175" x2="730" y2="175" stroke-dasharray="4 4"/>
+        </g>
+        <circle cx="620" cy="86" r="7" fill="#2DD4BF"/>
+        <circle cx="730" cy="175" r="6" fill="#84CC16"/>
+      
+  </g>
+  <rect x="56" y="46" width="176" height="32" rx="16" fill="#0B131B" fill-opacity="0.72" stroke="#84CC16" stroke-opacity="0.7"/>
+  <text x="144" y="67" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#2DD4BF">NO.11 组合专线</text>
+  <text x="56" y="164" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="56" font-weight="800" fill="#F8FAFC">榴莲云 · LiuLianYun</text>
+  <text x="56" y="216" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="22" font-weight="600" fill="#84CC16">IPLC / IEPL 组合线路 ｜ 参考 120+ 节点 · 双专线组合</text>
+  <text x="56" y="276" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#CBD5E1">节点兰博 JiedianLab 品牌档案 · 线路架构、协议兼容、套餐参考与选购分析</text>
+  <text x="56" y="340" font-family="'Inter',monospace" font-size="12" font-weight="700" fill="#84CC16" letter-spacing="1.6">JIEDIANLAB.CC / BRANDS / LIULIANYUN · EDITORIAL VISUAL</text>
+</svg>

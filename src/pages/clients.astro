@@ -1,0 +1,81 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandSidebar from '@components/BrandSidebar.astro';
+import { CLIENT_CARDS } from '@data/knowledge';
+import { SITE } from '@data/site';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '客户端订阅教程', item: `${SITE.url}/clients/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`Clash 节点、Mihomo 订阅、Shadowrocket 与 sing-box 全平台教程｜${SITE.name}`}
+  description="覆盖 Windows、macOS、iOS (iPhone) 与 Android 的机场节点订阅导入教程：详解 Clash Verge Rev、Mihomo、Shadowrocket 小火箭与 sing-box 配置与排错。"
+  canonicalPath="/clients/"
+  jsonLd={breadcrumbSchema}
+>
+  <div class="container editorial-shell-3col">
+    <BrandSidebar />
+
+    <div class="editorial-main">
+      <div class="editorial-paper">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a><span>/</span><span>客户端与订阅教程</span>
+        </nav>
+
+        <h1 class="ed-h1">全平台客户端与机场节点订阅教程（Windows / macOS / iPhone / Android）</h1>
+        <div class="meta-strip">
+          <span><strong>主关键词：</strong>Clash 节点订阅 · Mihomo 订阅教程 · Shadowrocket 节点 · sing-box 节点</span>
+          <span>|</span>
+          <span><strong>最近更新：</strong>{SITE.updatedAt}</span>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">核心结论（Answer First）</span>
+          <span>Windows 与 macOS 首推内置 Mihomo 内核的 Clash Verge Rev；iPhone / iPad 首推 Shadowrocket；追求跨端统一轻量化内核可选 sing-box。避免继续使用已停止维护的旧版原版 Clash 内核。</span>
+        </div>
+
+        <section class="ed-section" id="client-matrix">
+          <h2 class="ed-h2">一、四大主流客户端对比与教程入口</h2>
+          <div class="topic-matrix">
+            {CLIENT_CARDS.map((c) => (
+              <article class="term-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                  <h3 style="margin:0; font-size:1.05rem;">{c.name}</h3>
+                  <span class="badge badge-brand">{c.platforms.join(' / ')}</span>
+                </div>
+                <p style="margin:0 0 8px; font-size:0.86rem; color:var(--text-secondary);">{c.highlight}</p>
+                <div style="font-size:0.78rem; color:var(--text-muted); font-family:var(--font-mono); margin-bottom:10px;">协议：{c.protocols}</div>
+                <a class="btn btn-outline btn-sm" href={c.href}>阅读 {c.name} 配置教程 →</a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section class="ed-section prose" id="troubleshoot">
+          <h2 class="ed-h2">二、节点连接失败与超时排查清单</h2>
+          <ol>
+            <li><strong>核对系统时间：</strong>设备时间误差超过 1 分钟会导致 Trojan / VLESS / TLS 握手直接失败。</li>
+            <li><strong>升级内核版本：</strong>使用包含 VLESS 或 Hysteria 2 的机场订阅（如光年梯、可信云）时，务必使用 Mihomo 或 sing-box 内核。</li>
+            <li><strong>检查订阅更新：</strong>点击“更新订阅”同步最新节点地址；若拉取超时，可检查官网是否发布了新订阅域名。</li>
+            <li><strong>确认分流模式：</strong>日常保持“规则模式（Rule / 配置）”，确保国内网站直连、海外网站走节点。</li>
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <aside class="toc-aside" aria-label="本页导读">
+      <p class="toc-title">本页导读</p>
+      <ul class="toc-list">
+        <li><a href="#client-matrix">四大客户端对比与入口</a></li>
+        <li><a href="#troubleshoot">节点连接失败与超时排查</a></li>
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>

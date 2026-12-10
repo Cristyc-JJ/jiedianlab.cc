@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none" role="img" aria-label="节点兰博 JiedianLab 机场节点推荐与网络线路研究博客">
+  <rect width="1200" height="630" fill="#0B131B"/>
+  <g opacity="0.14" stroke="#22D3EE" stroke-width="1">
+    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200"/>
+    <path d="M120 0V630M240 0V630M360 0V630M480 0V630M600 0V630M720 0V630M840 0V630M960 0V630M1080 0V630"/>
+  </g>
+  <circle cx="960" cy="240" r="210" fill="#0891B2" opacity="0.12"/>
+  <circle cx="960" cy="240" r="130" stroke="#22D3EE" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.45"/>
+  <path d="M770 430L865 250L980 355L1085 160" stroke="#22D3EE" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="770" cy="430" r="10" fill="#F4F7F9" stroke="#0891B2" stroke-width="4"/>
+  <circle cx="865" cy="250" r="10" fill="#06B6D4"/>
+  <circle cx="980" cy="355" r="10" fill="#0891B2"/>
+  <circle cx="1085" cy="160" r="13" fill="#B8F527"/>
+  <rect x="84" y="88" width="210" height="36" rx="18" fill="#132230" stroke="#0891B2"/>
+  <text x="106" y="111" font-family="'Inter','Segoe UI',monospace" font-size="14" font-weight="700" fill="#B8F527" letter-spacing="2">NETWORK NODE LAB</text>
+  <text x="84" y="218" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="64" font-weight="800" fill="#F4F7F9">节点兰博 JiedianLab</text>
+  <text x="84" y="294" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="34" font-weight="600" fill="#67E8F9">2026–2027 机场节点推荐与高速稳定 VPN 节点指南</text>
+  <text x="84" y="360" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="22" fill="#9FB3C8">12 家机场品牌统一数据库 · IPLC / IEPL 专线架构解析 · 套餐横向对比 · 客户端指南</text>
+  <rect x="84" y="458" width="1032" height="1" fill="#1E3A4C"/>
+  <text x="84" y="514" font-family="'Inter','Segoe UI',monospace" font-size="22" font-weight="700" fill="#22D3EE" letter-spacing="2">jiedianlab.cc</text>
+  <text x="880" y="514" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" fill="#9FB3C8">独立网络节点研究媒体</text>
+</svg>

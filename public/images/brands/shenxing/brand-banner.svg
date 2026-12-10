@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" fill="none" role="img" aria-label="神行加速（ShenXing）品牌横幅图">
+  <defs>
+    <linearGradient id="ban-shenxing" x1="0" y1="0" x2="1200" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A1219"/>
+      <stop offset="100%" stop-color="#331E30"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="380" rx="20" fill="url(#ban-shenxing)"/>
+  <g opacity="0.1" stroke="#F43F5E" stroke-width="1">
+    <path d="M0 76H1200M0 152H1200M0 228H1200M0 304H1200"/>
+    <path d="M120 0V380M240 0V380M360 0V380M480 0V380M600 0V380M720 0V380M840 0V380M960 0V380M1080 0V380"/>
+  </g>
+  <g transform="translate(360,-30)">
+    
+        <g opacity="0.4" fill="none">
+          <polyline points="430,245 505,245 545,145 595,305 645,175 690,245 775,245" stroke="#F43F5E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="645" cy="175" r="36" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="5 5"/>
+        </g>
+        <circle cx="645" cy="175" r="7" fill="#38BDF8"/>
+        <circle cx="545" cy="145" r="6" fill="#F8FAFC"/>
+      
+  </g>
+  <rect x="56" y="46" width="176" height="32" rx="16" fill="#0B131B" fill-opacity="0.72" stroke="#F43F5E" stroke-opacity="0.7"/>
+  <text x="144" y="67" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#38BDF8">NO.12 敏捷加速</text>
+  <text x="56" y="164" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="56" font-weight="800" fill="#F8FAFC">神行加速 · ShenXing</text>
+  <text x="56" y="216" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="22" font-weight="600" fill="#F43F5E">IEPL 专线网络 ｜ 参考 100+ 节点 · 低延迟优化</text>
+  <text x="56" y="276" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#CBD5E1">节点兰博 JiedianLab 品牌档案 · 线路架构、协议兼容、套餐参考与选购分析</text>
+  <text x="56" y="340" font-family="'Inter',monospace" font-size="12" font-weight="700" fill="#F43F5E" letter-spacing="1.6">JIEDIANLAB.CC / BRANDS / SHENXING · EDITORIAL VISUAL</text>
+</svg>

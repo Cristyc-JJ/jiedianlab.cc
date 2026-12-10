@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" fill="none" role="img" aria-label="环球梯（HuanQiuTi）品牌视觉封面图">
+  <defs>
+    <linearGradient id="cov-huanqiuti" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1D26"/>
+      <stop offset="100%" stop-color="#14394A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#cov-huanqiuti)"/>
+  <g opacity="0.1" stroke="#0EA5E9" stroke-width="1">
+    <path d="M0 90H800M0 180H800M0 270H800M0 360H800"/>
+    <path d="M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450"/>
+  </g>
+  
+        <g opacity="0.36" fill="none" stroke="#0EA5E9" stroke-width="1.5">
+          <circle cx="625" cy="220" r="112" fill="#0EA5E9" fill-opacity="0.07"/>
+          <ellipse cx="625" cy="220" rx="54" ry="112"/>
+          <ellipse cx="625" cy="220" rx="112" ry="44" stroke="#FDE047"/>
+          <line x1="513" y1="220" x2="737" y2="220"/>
+        </g>
+        <circle cx="675" cy="180" r="7" fill="#FDE047"/>
+        <circle cx="570" cy="255" r="6" fill="#F8FAFC"/>
+      
+  <rect x="42" y="42" width="166" height="32" rx="16" fill="#0B131B" fill-opacity="0.7" stroke="#0EA5E9" stroke-opacity="0.7"/>
+  <text x="125" y="63" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#FDE047">NO.09 全球路由</text>
+  <text x="42" y="168" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="54" font-weight="800" fill="#F8FAFC">环球梯</text>
+  <text x="44" y="210" font-family="'Inter','Segoe UI',monospace" font-size="22" font-weight="700" fill="#0EA5E9" letter-spacing="2">HUANQIUTI</text>
+  <rect x="42" y="254" width="330" height="44" rx="10" fill="#0B131B" fill-opacity="0.65" stroke="#0EA5E9" stroke-opacity="0.4"/>
+  <text x="60" y="281" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#E2E8F0">BGP 中转 + IEPL 专线</text>
+  <text x="44" y="336" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#9FB3C8">参考 100+ 节点 · 混合路由</text>
+  <line x1="42" y1="388" x2="758" y2="388" stroke="#0EA5E9" stroke-opacity="0.25"/>
+  <text x="42" y="418" font-family="'Inter',monospace" font-size="12" font-weight="700" fill="#0EA5E9" letter-spacing="1.5">JIEDIANLAB.CC · ORIGINAL EDITORIAL VISUAL</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" fill="none" role="img" aria-label="光年梯（Lightyear）品牌横幅图">
+  <defs>
+    <linearGradient id="ban-lightyear" x1="0" y1="0" x2="1200" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#121526"/>
+      <stop offset="100%" stop-color="#1F2544"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="380" rx="20" fill="url(#ban-lightyear)"/>
+  <g opacity="0.1" stroke="#818CF8" stroke-width="1">
+    <path d="M0 76H1200M0 152H1200M0 228H1200M0 304H1200"/>
+    <path d="M120 0V380M240 0V380M360 0V380M480 0V380M600 0V380M720 0V380M840 0V380M960 0V380M1080 0V380"/>
+  </g>
+  <g transform="translate(360,-30)">
+    
+        <g opacity="0.4">
+          <line x1="430" y1="360" x2="760" y2="60" stroke="#818CF8" stroke-width="2.5"/>
+          <line x1="470" y1="380" x2="780" y2="120" stroke="#34D399" stroke-width="1.8" stroke-dasharray="8 6"/>
+          <line x1="520" y1="400" x2="790" y2="200" stroke="#818CF8" stroke-width="1.3"/>
+          <circle cx="660" cy="150" r="38" fill="#818CF8" fill-opacity="0.18" stroke="#34D399" stroke-width="1.5"/>
+        </g>
+        <circle cx="660" cy="150" r="7" fill="#34D399"/>
+        <circle cx="550" cy="250" r="5" fill="#F8FAFC"/>
+      
+  </g>
+  <rect x="56" y="46" width="176" height="32" rx="16" fill="#0B131B" fill-opacity="0.72" stroke="#818CF8" stroke-opacity="0.7"/>
+  <text x="144" y="67" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#34D399">NO.03 协议前沿</text>
+  <text x="56" y="164" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="56" font-weight="800" fill="#F8FAFC">光年梯 · Lightyear</text>
+  <text x="56" y="216" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="22" font-weight="600" fill="#818CF8">全程 IPLC 物理专线 ｜ 参考 120+ 节点 · VLESS / Hy2</text>
+  <text x="56" y="276" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#CBD5E1">节点兰博 JiedianLab 品牌档案 · 线路架构、协议兼容、套餐参考与选购分析</text>
+  <text x="56" y="340" font-family="'Inter',monospace" font-size="12" font-weight="700" fill="#818CF8" letter-spacing="1.6">JIEDIANLAB.CC / BRANDS / LIGHTYEAR · EDITORIAL VISUAL</text>
+</svg>

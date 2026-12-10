@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" fill="none" role="img" aria-label="极连云（JiLianYun）品牌视觉封面图">
+  <defs>
+    <linearGradient id="cov-jilianyun" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1829"/>
+      <stop offset="100%" stop-color="#132C4A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#cov-jilianyun)"/>
+  <g opacity="0.1" stroke="#38BDF8" stroke-width="1">
+    <path d="M0 90H800M0 180H800M0 270H800M0 360H800"/>
+    <path d="M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450"/>
+  </g>
+  
+        <g opacity="0.36" fill="none">
+          <ellipse cx="615" cy="215" rx="150" ry="62" transform="rotate(-18 615 215)" stroke="#38BDF8" stroke-width="1.6"/>
+          <ellipse cx="615" cy="215" rx="108" ry="108" stroke="#2DD4BF" stroke-width="1.2" stroke-dasharray="6 6"/>
+          <circle cx="615" cy="215" r="42" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.8"/>
+        </g>
+        <circle cx="515" cy="165" r="6" fill="#2DD4BF"/>
+        <circle cx="718" cy="252" r="7" fill="#38BDF8"/>
+        <circle cx="615" cy="215" r="8" fill="#F8FAFC"/>
+      
+  <rect x="42" y="42" width="166" height="32" rx="16" fill="#0B131B" fill-opacity="0.7" stroke="#38BDF8" stroke-opacity="0.7"/>
+  <text x="125" y="63" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#2DD4BF">NO.02 梯度优选</text>
+  <text x="42" y="168" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="54" font-weight="800" fill="#F8FAFC">极连云</text>
+  <text x="44" y="210" font-family="'Inter','Segoe UI',monospace" font-size="22" font-weight="700" fill="#38BDF8" letter-spacing="2">JILIANYUN</text>
+  <rect x="42" y="254" width="330" height="44" rx="10" fill="#0B131B" fill-opacity="0.65" stroke="#38BDF8" stroke-opacity="0.4"/>
+  <text x="60" y="281" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#E2E8F0">全 IPLC + 多站 BGP</text>
+  <text x="44" y="336" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#9FB3C8">参考 150+ 节点 · 1x 倍率</text>
+  <line x1="42" y1="388" x2="758" y2="388" stroke="#38BDF8" stroke-opacity="0.25"/>
+  <text x="42" y="418" font-family="'Inter',monospace" font-size="12" font-weight="700" fill="#38BDF8" letter-spacing="1.5">JIEDIANLAB.CC · ORIGINAL EDITORIAL VISUAL</text>
+</svg>

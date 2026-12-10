@@ -1,0 +1,104 @@
+---
+import { RANKING_BOARDS, resolveRankingBrands } from '@data/rankings';
+---
+
+<div class="ranking-widget" data-ranking-widget>
+  <div class="pill-tabs" role="tablist" aria-label="机场节点排行榜分类">
+    {RANKING_BOARDS.map((board, idx) => (
+      <button
+        type="button"
+        role="tab"
+        class={`pill-tab ${idx === 0 ? 'active' : ''}`}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        data-rank-tab={board.id}
+      >
+        {board.shortTitle}
+      </button>
+    ))}
+  </div>
+
+  {RANKING_BOARDS.map((board, idx) => {
+    const items = resolveRankingBrands(board);
+    return (
+      <div
+        role="tabpanel"
+        data-rank-panel={board.id}
+        style={idx === 0 ? '' : 'display:none;'}
+      >
+        <div class="callout" style="margin-top:0; margin-bottom:14px;">
+          <span class="callout-title">{board.title}（共收录 {items.length} 家品牌）</span>
+          <span>{board.criteria}</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>顺位</th>
+                <th>品牌</th>
+                <th>线路架构</th>
+                <th>协议支持</th>
+                <th>月付起步</th>
+                <th>优惠码</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((brand, rankIdx) => (
+                <tr>
+                  <td>
+                    <span class={`badge ${rankIdx === 0 ? 'badge-rank1' : 'badge-brand'}`}>
+                      #{rankIdx + 1}
+                    </span>
+                  </td>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <img src={brand.logoPath} alt={`${brand.name} 标识`} width="28" height="28" style="border-radius:6px;" />
+                      <div>
+                        <a href={`/brands/${brand.slug}/`} style="font-weight:800; color:var(--brand-primary);">{brand.name}</a>
+                        <div style="font-size:0.74rem; color:var(--text-muted); font-family:var(--font-mono);">{brand.enName}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>{brand.lineType}</td>
+                  <td style="font-size:0.82rem; color:var(--text-secondary);">{brand.protocols.join(' / ')}</td>
+                  <td style="font-weight:800; font-family:var(--font-mono); color:var(--brand-primary);">{brand.startingMonthlyDisplay}</td>
+                  <td>
+                    <button type="button" class="promo-pill" data-copy-code={brand.promoCode}>{brand.promoCode}</button>
+                  </td>
+                  <td>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                      <a class="btn btn-outline btn-sm" href={`/brands/${brand.slug}/`}>评测</a>
+                      <a class="btn btn-primary btn-sm" href={brand.officialUrl} target="_blank" rel="noopener noreferrer nofollow">官网 ↗</a>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    );
+  })}
+</div>
+
+<script>
+  document.querySelectorAll('[data-ranking-widget]').forEach((widget) => {
+    const tabs = Array.from(widget.querySelectorAll<HTMLButtonElement>('[data-rank-tab]'));
+    const panels = Array.from(widget.querySelectorAll<HTMLElement>('[data-rank-panel]'));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.dataset.rankTab;
+        tabs.forEach((t) => {
+          const active = t.dataset.rankTab === targetId;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => {
+          p.style.display = p.dataset.rankPanel === targetId ? '' : 'none';
+        });
+      });
+    });
+  });
+</script>

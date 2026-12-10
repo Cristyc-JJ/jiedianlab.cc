@@ -1,0 +1,100 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandSidebar from '@components/BrandSidebar.astro';
+import { BUYING_GUIDE_TOPICS, RECOMMENDATION_CRITERIA } from '@data/knowledge';
+import { SITE } from '@data/site';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '节点选购指南', item: `${SITE.url}/guide/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`2026–2027 梯子节点怎么选？机场节点与 VPN 节点完整选购指南｜${SITE.name}`}
+  description="新手与进阶用户通用的机场节点与梯子节点选购指南：覆盖预算规划、线路识别、月付与年付决策、流量计算与避坑核查步骤。"
+  canonicalPath="/guide/"
+  jsonLd={breadcrumbSchema}
+>
+  <div class="container editorial-shell-3col">
+    <BrandSidebar />
+
+    <div class="editorial-main">
+      <div class="editorial-paper">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a><span>/</span><span>节点选购指南</span>
+        </nav>
+
+        <h1 class="ed-h1">2026–2027 机场节点与梯子节点完整选购指南</h1>
+        <div class="meta-strip">
+          <span><strong>主关键词：</strong>梯子节点怎么选 · VPN 节点怎么选 · 机场节点怎么选</span>
+          <span>|</span>
+          <span><strong>最近更新：</strong>{SITE.updatedAt}</span>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">核心结论（Answer First）</span>
+          <span>挑选机场节点只需按 4 步执行：先定月流量（日常 50–120GB、中重度 200GB+）→ 再选架构（晚高峰求稳优先 IPLC/IEPL 专线）→ 核对 1x 倍率与客户端兼容性 → 先月付实测 1 个月再考虑长期周期。</span>
+        </div>
+
+        <section class="ed-section" id="steps">
+          <h2 class="ed-h2">一、按使用场景快速对号入座</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>使用场景</th>
+                  <th>建议月流量（1x）</th>
+                  <th>建议线路架构</th>
+                  <th>本站对应参考品牌</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>轻度查资料 / 邮件 / 备用</td><td>50GB–100GB</td><td>BGP 中转或入门专线</td><td>快狸、可信云</td></tr>
+                <tr><td>日常办公 / AI / 稳定主力</td><td>100GB–200GB</td><td>全线 IPLC / IEPL 专线</td><td>边缘节点、极连云、光年梯</td></tr>
+                <tr><td>高频视频 / 多设备重度</td><td>450GB–1200GB</td><td>大流量梯度专线</td><td>极连云、光年梯、速界</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="ed-section" id="dimensions">
+          <h2 class="ed-h2">二、选购前必查的 10 项核心指标</h2>
+          <div class="criteria-grid">
+            {RECOMMENDATION_CRITERIA.map((c) => (
+              <div class="criteria-item">
+                <span class="criteria-num">{c.num}</span> <strong>{c.title}</strong>
+                <p style="margin:4px 0 0; font-size:0.84rem; color:var(--text-secondary);">{c.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="ed-section" id="articles">
+          <h2 class="ed-h2">三、全部选购决策专题文章</h2>
+          <div class="guide-list-grid">
+            {BUYING_GUIDE_TOPICS.map((g, idx) => (
+              <a class="guide-link-row" href={g.href}>
+                <span>{String(idx + 1).padStart(2, '0')}. {g.title}</span>
+                <span>→</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <aside class="toc-aside" aria-label="本页导读">
+      <p class="toc-title">本页导读</p>
+      <ul class="toc-list">
+        <li><a href="#steps">按场景快速对号入座</a></li>
+        <li><a href="#dimensions">选购前必查 10 项指标</a></li>
+        <li><a href="#articles">全部选购决策文章</a></li>
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>

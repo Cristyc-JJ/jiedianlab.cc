@@ -1,0 +1,139 @@
+---
+import { BRANDS, BILLING_ORDER } from '@data/brands';
+
+interface FlatPlanRow {
+  brandSlug: string;
+  brandName: string;
+  brandOrder: number;
+  planName: string;
+  cycle: string;
+  cycleLabel: string;
+  cycleOrder: number;
+  priceDisplay: string;
+  priceSort: number;
+  traffic: string;
+  multiplier: string;
+  lineType: string;
+  promoCode: string;
+  officialUrl: string;
+  note?: string;
+}
+
+const rows: FlatPlanRow[] = BRANDS.flatMap((brand) =>
+  brand.plans.map((plan) => ({
+    brandSlug: brand.slug,
+    brandName: brand.name,
+    brandOrder: brand.order,
+    planName: plan.name,
+    cycle: plan.cycle,
+    cycleLabel: plan.cycleLabel,
+    cycleOrder: BILLING_ORDER[plan.cycle],
+    priceDisplay: plan.priceDisplay,
+    priceSort: plan.priceSort,
+    traffic: plan.traffic,
+    multiplier: plan.multiplier,
+    lineType: brand.lineType,
+    promoCode: brand.promoCode,
+    officialUrl: brand.officialUrl,
+    note: plan.note,
+  }))
+).sort((a, b) => a.cycleOrder - b.cycleOrder || a.brandOrder - b.brandOrder || a.priceSort - b.priceSort);
+---
+
+<div data-plan-table-wrap>
+  <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:14px;">
+    <div class="pill-tabs" style="margin-bottom:0;">
+      <button type="button" class="pill-tab active" data-cycle-filter="all">全部周期（月付 → 年付 → 一次性）</button>
+      <button type="button" class="pill-tab" data-cycle-filter="monthly">仅看月付</button>
+      <button type="button" class="pill-tab" data-cycle-filter="annual">仅看年付</button>
+      <button type="button" class="pill-tab" data-cycle-filter="onetime">一次性 / 独享</button>
+    </div>
+
+    <select class="filter-select" id="plan-brand-select" style="width:auto; min-width:190px;" aria-label="按品牌筛选套餐">
+      <option value="all">全部 12 家品牌</option>
+      {BRANDS.map((b) => (
+        <option value={b.slug}>{b.name} ({b.enName})</option>
+      ))}
+    </select>
+  </div>
+
+  <p style="margin:0 0 12px; font-size:0.83rem; color:var(--text-muted);">
+    排序规则：严格按 <strong>月付 → 年付 → 一次性套餐</strong> 排列；仅展示已有参考资料支持的套餐字段，不虚构未确认档位。
+  </p>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>品牌</th>
+          <th>套餐名称</th>
+          <th>周期</th>
+          <th>参考价格</th>
+          <th>参考流量</th>
+          <th>倍率</th>
+          <th>线路架构</th>
+          <th>优惠码 / 官网</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr data-plan-row data-cycle={r.cycle} data-brand={r.brandSlug}>
+            <td>
+              <a href={`/brands/${r.brandSlug}/`} style="font-weight:800; color:var(--brand-primary);">
+                {r.brandName}
+              </a>
+            </td>
+            <td>
+              <div style="font-weight:600;">{r.planName}</div>
+              {r.note && <div style="font-size:0.75rem; color:var(--text-muted);">{r.note}</div>}
+            </td>
+            <td><span class="badge badge-muted">{r.cycleLabel}</span></td>
+            <td style="font-weight:800; font-family:var(--font-mono); color:var(--brand-primary); white-space:nowrap;">{r.priceDisplay}</td>
+            <td>{r.traffic}</td>
+            <td>{r.multiplier}</td>
+            <td>{r.lineType}</td>
+            <td>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="promo-pill" data-copy-code={r.promoCode}>{r.promoCode}</button>
+                <a
+                  href={r.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  style="font-size:0.82rem; font-weight:700; color:var(--brand-primary);"
+                >
+                  官网 ↗
+                </a>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const cycleBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cycle-filter]'));
+  const brandSelect = document.getElementById('plan-brand-select') as HTMLSelectElement | null;
+  const planRows = Array.from(document.querySelectorAll<HTMLTableRowElement>('[data-plan-row]'));
+  let activeCycle = 'all';
+
+  function updatePlanRows() {
+    const brandVal = brandSelect?.value || 'all';
+    for (const row of planRows) {
+      const okCycle = activeCycle === 'all' || row.dataset.cycle === activeCycle;
+      const okBrand = brandVal === 'all' || row.dataset.brand === brandVal;
+      row.style.display = okCycle && okBrand ? '' : 'none';
+    }
+  }
+
+  cycleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCycle = btn.dataset.cycleFilter || 'all';
+      cycleBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      updatePlanRows();
+    });
+  });
+
+  brandSelect?.addEventListener('change', updatePlanRows);
+</script>

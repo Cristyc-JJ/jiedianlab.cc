@@ -1,0 +1,94 @@
+---
+import type { Brand } from '@data/brands';
+
+interface Props {
+  brand: Brand;
+}
+
+const { brand } = Astro.props;
+const isTopThree = brand.order <= 3;
+---
+
+<article
+  class={`brand-card ${isTopThree ? 'is-top-three' : ''}`}
+  data-brand-card
+  data-name={`${brand.name} ${brand.enName} ${brand.tagline} ${brand.lineType}`.toLowerCase()}
+  data-lines={brand.lineCategories.join(',')}
+  data-protocols={brand.protocols.join(',').toLowerCase()}
+  data-price={String(brand.startingMonthlyPrice)}
+  data-clients={brand.clients.join(',').toLowerCase()}
+>
+  <a href={`/brands/${brand.slug}/`} aria-label={`查看 ${brand.name} 节点评测详情`}>
+    <img
+      class="brand-card-cover"
+      src={brand.coverPath}
+      alt={`${brand.name}（${brand.enName}）机场节点品牌视觉封面`}
+      width="800"
+      height="450"
+    />
+  </a>
+
+  <div class="brand-card-body">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <img
+        src={brand.logoPath}
+        alt={`${brand.name} ${brand.enName} 原创品牌标识`}
+        width="40"
+        height="40"
+        style="border-radius:8px; flex-shrink:0;"
+      />
+      <div style="min-width:0;">
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <h3 style="margin:0; font-size:1.02rem; font-weight:800;">
+            <a href={`/brands/${brand.slug}/`}>{brand.name}</a>
+          </h3>
+          <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted);">{brand.enName}</span>
+        </div>
+        <span class={`badge ${brand.order === 1 ? 'badge-rank1' : isTopThree ? 'badge-brand' : 'badge-muted'}`} style="margin-top:3px;">
+          #{brand.order} · {brand.lineType}
+        </span>
+      </div>
+    </div>
+
+    <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">
+      {brand.summary}
+    </p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; background:var(--bg-subtle); border:1px solid var(--border-light); padding:8px 10px; border-radius:8px; font-size:0.82rem;">
+      <div>
+        <div style="color:var(--text-muted); font-size:0.72rem;">参考月付</div>
+        <div style="font-weight:800; color:var(--brand-primary); font-family:var(--font-mono);">{brand.startingMonthlyDisplay}</div>
+      </div>
+      <div>
+        <div style="color:var(--text-muted); font-size:0.72rem;">参考流量 / 节点</div>
+        <div style="font-weight:700; color:var(--text-main);">{brand.startingTrafficDisplay}</div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.76rem;">
+      <span class="badge badge-muted">{brand.nodeCountRef}</span>
+      {brand.protocols.slice(0, 2).map((p) => (
+        <span class="badge badge-muted">{p}</span>
+      ))}
+    </div>
+
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="promo-pill" data-copy-code={brand.promoCode} title="点击复制参考优惠码">
+        优惠码: {brand.promoCode}
+      </button>
+      <span style="font-size:0.74rem; color:var(--text-muted);">点击复制</span>
+    </div>
+
+    <div style="margin-top:auto; padding-top:10px; border-top:1px solid var(--border-light); display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <a class="btn btn-outline btn-sm" href={`/brands/${brand.slug}/`}>品牌评测</a>
+      <a
+        class="btn btn-primary btn-sm"
+        href={brand.officialUrl}
+        target="_blank"
+        rel="noopener noreferrer nofollow"
+      >
+        注册与订阅 ↗
+      </a>
+    </div>
+  </div>
+</article>

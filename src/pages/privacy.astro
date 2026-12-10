@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title={`隐私政策｜${SITE.name} ${SITE.enName}`}
+  description="节点兰博（jiedianlab.cc）隐私政策与静态站点数据最小化说明。"
+  canonicalPath="/privacy/"
+>
+  <div class="container editorial-shell-2col">
+    <div class="editorial-main">
+      <div class="editorial-paper prose">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a><span>/</span><span>隐私政策</span>
+        </nav>
+        <h1 class="ed-h1">隐私政策</h1>
+        <p>节点兰博（jiedianlab.cc）为纯静态网络技术与机场节点信息门户，不要求访客注册账号，也不主动收集个人敏感身份信息。</p>
+        <h2 class="ed-h2">一、站内搜索数据</h2>
+        <p>本站全文检索基于 Pagefind 静态索引在浏览器本地执行，搜索关键词仅在本地匹配，不会上传至外部追踪系统。</p>
+        <h2 class="ed-h2">二、外部品牌官网跳转</h2>
+        <p>当您通过本站品牌档案页面前往对应机场品牌官网时，后续访问与账户数据保护将适用该品牌官网各自的隐私政策。</p>
+      </div>
+    </div>
+    <aside class="toc-aside">
+      <p class="toc-title">站点文档</p>
+      <ul class="toc-list">
+        <li><a href="/about/">关于节点兰博</a></li>
+        <li><a href="/contact/">联系我们</a></li>
+        <li><a href="/privacy/">隐私政策</a></li>
+        <li><a href="/terms/">服务条款</a></li>
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>

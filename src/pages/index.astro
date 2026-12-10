@@ -1,0 +1,510 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandFilterSection from '@components/BrandFilterSection.astro';
+import HorizontalCompareTable from '@components/HorizontalCompareTable.astro';
+import { BRANDS, TOP_THREE_BRANDS } from '@data/brands';
+import {
+  RECOMMENDATION_CRITERIA,
+  NETWORK_TERMS,
+  TESTING_TOPICS,
+  BUYING_GUIDE_TOPICS,
+  HOME_FAQS,
+} from '@data/knowledge';
+import { SITE } from '@data/site';
+
+const [edgeNova] = TOP_THREE_BRANDS;
+
+const homeToc = [
+  { id: 'topic-hubs', label: '四大核心专题入口' },
+  { id: 'criteria', label: '节点推荐 10 项标准' },
+  { id: 'top3', label: '第一主推：边缘节点' },
+  { id: 'all-brands', label: '12 家机场品牌数据库' },
+  { id: 'compare-table', label: '机场节点横向对比表' },
+  { id: 'price-value', label: '节点价格与性价比专题' },
+  { id: 'line-knowledge', label: '线路技术知识库（14 项）' },
+  { id: 'node-testing', label: '节点测试与质量判断' },
+  { id: 'buying-guide', label: '节点选购指南' },
+  { id: 'faq', label: '常见问题 FAQ' },
+];
+
+const priceValueTopics = [
+  {
+    title: '低价机场节点推荐',
+    tag: '¥15/月起步',
+    summary: '快狸（¥15/50GB，BGP 三网优化+专线备份）与可信云（¥15/60GB，IEPL 专线）拥有全站最低的月付试错门槛。',
+    links: [
+      { label: '快狸评测', href: '/brands/kuaili/' },
+      { label: '可信云评测', href: '/brands/kosing/' },
+      { label: '低价专题', href: '/cheap-nodes/' },
+    ],
+  },
+  {
+    title: '高性价比机场节点',
+    tag: '¥18/月专线',
+    summary: '极连云（¥18/100GB，1x 倍率）与光年梯（¥18/110GB，1x 倍率）以 20 元以内价格提供 IPLC 专线与完整梯度。',
+    links: [
+      { label: '极连云评测', href: '/brands/jilianyun/' },
+      { label: '光年梯评测', href: '/brands/lightyear/' },
+    ],
+  },
+  {
+    title: '月付节点推荐',
+    tag: '灵活试错',
+    summary: '全部 12 家品牌均提供月付参考方案（¥15–¥25/月起步），初次使用建议先按月实测本地晚高峰表现。',
+    links: [{ label: '查看月付对比表', href: '/plans/' }],
+  },
+  {
+    title: '年付节点推荐',
+    tag: '长期轻量',
+    summary: '边缘节点（参考 ¥89–¥98，以官网结算页为准）、极连云（参考 ¥96）、光年梯（限时参考 ¥89）与可信云（参考 ¥96）均提供年付档位。',
+    links: [
+      { label: '边缘节点', href: '/brands/edgenova/' },
+      { label: '月付与年付怎么选', href: '/guides/monthly-vs-annual-plan/' },
+    ],
+  },
+  {
+    title: '大流量节点推荐',
+    tag: '500GB–1200GB',
+    summary: '极连云（500GB ¥61 / 1TB ¥122）、光年梯（450GB ¥68 / 900GB ¥130）与速界（600GB ¥100 / 1200GB ¥200）覆盖重度流量需求。',
+    links: [
+      { label: '极连云', href: '/brands/jilianyun/' },
+      { label: '速界', href: '/brands/speedworld/' },
+    ],
+  },
+  {
+    title: '专线节点推荐',
+    tag: 'IPLC / IEPL',
+    summary: '边缘节点、极连云、光年梯主打 IPLC 专线；速界、可信云、大佬云、云界线、闪电鼠、神行加速提供 IEPL 专线；榴莲云提供 IPLC/IEPL 组合。',
+    links: [{ label: '专线架构详解', href: '/node-lines/' }],
+  },
+];
+
+const webSiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: `${SITE.name} ${SITE.enName}`,
+  url: SITE.url,
+  inLanguage: 'zh-CN',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${SITE.url}/search/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '节点兰博 2026–2027 机场节点推荐 12 家品牌列表',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((brand, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: `${brand.name} (${brand.enName})`,
+    url: new URL(`/brands/${brand.slug}/`, SITE.url).toString(),
+  })),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: HOME_FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<BaseLayout
+  title={SITE.title}
+  description={SITE.description}
+  canonicalPath="/"
+  jsonLd={[webSiteSchema, itemListSchema, faqSchema]}
+>
+  <div class="container editorial-shell-2col">
+    <div class="editorial-main">
+      <div class="editorial-paper">
+        <!-- 1. Editorial Content Hero -->
+        <section class="ed-section" id="hero">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+            <img src="/images/brand/icon.svg" alt="节点兰博图标" width="32" height="32" style="border-radius:8px;" />
+            <span class="ed-eyebrow" style="margin-bottom:0;">JIEDIANLAB.CC · 节点推荐与网络技术评测门户</span>
+          </div>
+
+          <h1 class="ed-h1">{SITE.homeH1}</h1>
+          <p class="ed-lead">{SITE.homeSubtitle}</p>
+
+          <div class="meta-strip">
+            <span><strong>站点：</strong>节点兰博 JiedianLab</span>
+            <span>|</span>
+            <span><strong>最近更新：</strong>{SITE.updatedAt}</span>
+            <span>|</span>
+            <span><strong>统一数据库：</strong>12 家机场节点品牌</span>
+            <span>|</span>
+            <span class="badge badge-brand">客观资料核对</span>
+            <span class="badge badge-success">不虚构测速与评分</span>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a class="btn btn-primary" href="#top3">查看第一主推：边缘节点</a>
+            <a class="btn btn-soft" href="#compare-table">12 家节点横向对比表</a>
+            <a class="btn btn-outline" href="/rankings/">进入机场节点推荐榜</a>
+            <a class="btn btn-outline" href="/brands/">浏览全部 12 家品牌</a>
+          </div>
+
+          <div class="quick-pills" aria-label="热门品牌快速直达">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">品牌直达：</span>
+            {BRANDS.slice(0, 8).map((b) => (
+              <a class="quick-pill" href={`/brands/${b.slug}/`}>{b.name}</a>
+            ))}
+          </div>
+        </section>
+
+        <!-- 2. Four Core Topic Portals -->
+        <section class="ed-section" id="topic-hubs">
+          <h2 class="ed-h2">一、四大核心专题入口</h2>
+          <p style="margin:0 0 16px; color:var(--text-secondary); font-size:0.93rem;">
+            按不同搜索与选购场景进入对应专栏，快速定位<strong>机场节点推荐</strong>、<strong>高速稳定专线</strong>、<strong>便宜高性价比节点</strong>与<strong>12 家品牌档案</strong>。
+          </p>
+
+          <div class="topic-matrix">
+            <a class="topic-tile" href="/rankings/">
+              <div class="topic-tile-head">
+                <h3>A. 机场节点推荐榜</h3>
+                <span class="badge badge-rank1">8 大榜单</span>
+              </div>
+              <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">
+                聚焦 2026–2027 机场节点推荐、梯子节点排行榜与不同筛选依据，直达重点品牌档案。
+              </p>
+              <span style="font-size:0.82rem; font-weight:700; color:var(--brand-primary);">进入节点推荐榜 →</span>
+            </a>
+
+            <a class="topic-tile" href="/node-lines/">
+              <div class="topic-tile-head">
+                <h3>B. 高速稳定节点专题</h3>
+                <span class="badge badge-brand">IPLC / IEPL</span>
+              </div>
+              <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">
+                深入对比 IPLC 专线、IEPL 专线、BGP 中转与晚高峰稳定性原理，掌握专线选型逻辑。
+              </p>
+              <span style="font-size:0.82rem; font-weight:700; color:var(--brand-primary);">进入线路知识专题 →</span>
+            </a>
+
+            <a class="topic-tile" href="/cheap-nodes/">
+              <div class="topic-tile-head">
+                <h3>C. 高性价比节点专题</h3>
+                <span class="badge badge-success">¥15–¥22 起</span>
+              </div>
+              <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">
+                汇总便宜机场节点、月付低门槛方案与大流量单价对比，帮助识别不合理低价陷阱。
+              </p>
+              <span style="font-size:0.82rem; font-weight:700; color:var(--brand-primary);">进入高性价比专题 →</span>
+            </a>
+
+            <a class="topic-tile" href="/brands/">
+              <div class="topic-tile-head">
+                <h3>D. 品牌深度评测库</h3>
+                <span class="badge badge-muted">12 家档案</span>
+              </div>
+              <p style="margin:0; font-size:0.86rem; color:var(--text-secondary);">
+                逐一整理 12 家机场品牌的线路架构、协议支持、参考套餐、优势与注意事项。
+              </p>
+              <span style="font-size:0.82rem; font-weight:700; color:var(--brand-primary);">浏览 12 家品牌库 →</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 3. Node Recommendation Criteria (10 Dimensions) -->
+        <section class="ed-section" id="criteria">
+          <h2 class="ed-h2">二、节点兰博推荐标准（10 项核心维度）</h2>
+          <div class="callout">
+            <span class="callout-title">编辑部客观评估原则</span>
+            <span>本站不制造虚假测速数据或主观打分，而是从以下 10 项网络工程与套餐结构维度，帮助用户理性辨别不同机场节点的真实特点。</span>
+          </div>
+
+          <div class="criteria-grid">
+            {RECOMMENDATION_CRITERIA.map((c) => (
+              <div class="criteria-item">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                  <span class="criteria-num">{c.num}</span>
+                  <strong style="font-size:0.93rem;">{c.title}</strong>
+                </div>
+                <p style="margin:0; font-size:0.84rem; color:var(--text-secondary);">{c.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- 4. Primary Spotlight: EdgeNova Only -->
+        <section class="ed-section" id="top3">
+          <h2 class="ed-h2">三、2026–2027 重点主推机场节点：边缘节点（EdgeNova）</h2>
+          <p style="margin:0 0 18px; color:var(--text-secondary); font-size:0.92rem;">
+            本站综合第一主推方案。以下重点展示 <strong>边缘节点（EdgeNova）</strong> 的完整线路、套餐与核验信息；第二推荐极连云、第三推荐光年梯及全部 12 家品牌请见下方完整品牌数据库。
+          </p>
+
+          {[edgeNova].map((brand) => {
+            const isFirst = true;
+            return (
+              <article class={`spotlight-card ${isFirst ? 'rank-first' : ''}`}>
+                <div class="spotlight-top-bar">
+                  <div style="display:flex; align-items:center; gap:12px;">
+                    <img
+                      src={brand.logoPath}
+                      alt={`${brand.name} ${brand.enName} 品牌标识`}
+                      width="44"
+                      height="44"
+                      style="border-radius:10px; flex-shrink:0;"
+                    />
+                    <div>
+                      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <span class={`badge ${isFirst ? 'badge-rank1' : 'badge-brand'}`}>
+                          第 {brand.order} 名 · {isFirst ? '第一主推' : brand.order === 2 ? '第二推荐' : '第三推荐'}
+                        </span>
+                        <h3 style="margin:0; font-size:1.25rem; font-weight:850;">
+                          <a href={`/brands/${brand.slug}/`}>{brand.name}</a>
+                          <span style="font-family:var(--font-mono); font-size:0.88rem; color:var(--text-muted); margin-left:6px;">
+                            {brand.enName}
+                          </span>
+                        </h3>
+                      </div>
+                      <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:2px;">
+                        定位：{brand.positioning}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style="text-align:right;">
+                    <div style="font-family:var(--font-mono); font-size:1.22rem; font-weight:850; color:var(--brand-primary);">
+                      {brand.startingMonthlyDisplay}
+                    </div>
+                    <div style="font-size:0.78rem; color:var(--text-muted);">{brand.startingTrafficDisplay} · {brand.multiplier}</div>
+                  </div>
+                </div>
+
+                <div class="spotlight-body">
+                  <div class="spotlight-media-grid">
+                    <a class="spotlight-cover" href={`/brands/${brand.slug}/`}>
+                      <img
+                        src={brand.coverPath}
+                        alt={`${brand.name}（${brand.enName}）机场节点品牌封面图`}
+                        width="800"
+                        height="450"
+                      />
+                    </a>
+                    <div>
+                      <p style="margin:0 0 10px; font-size:0.93rem; color:var(--text-main); font-weight:600;">
+                        {brand.tagline}
+                      </p>
+                      <p style="margin:0; font-size:0.88rem; color:var(--text-secondary);">
+                        {brand.summary}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="spec-strip-4">
+                    <div>
+                      <div class="spec-label">线路架构</div>
+                      <div class="spec-value">{brand.lineType}</div>
+                    </div>
+                    <div>
+                      <div class="spec-label">节点与倍率</div>
+                      <div class="spec-value">{brand.nodeCountRef} · {brand.multiplier}</div>
+                    </div>
+                    <div>
+                      <div class="spec-label">支持协议</div>
+                      <div class="spec-value">{brand.protocols.join(' / ')}</div>
+                    </div>
+                    <div>
+                      <div class="spec-label">年付 / 扩展参考</div>
+                      <div class="spec-value">{brand.annualRefDisplay ?? '以官网为准'}</div>
+                    </div>
+                  </div>
+
+                  <div class="pros-cons-grid">
+                    <div class="pros-box">
+                      <strong style="color:var(--success-text);">✓ 核心优势</strong>
+                      <ul>
+                        {brand.highlights.slice(0, 3).map((h) => (
+                          <li>{h}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div class="cons-box">
+                      <strong style="color:var(--warn-text);">! 注意事项与核验提示</strong>
+                      <ul>
+                        <li>{brand.verificationNote}</li>
+                        <li>初次使用建议先按月付体验，确认匹配本地宽带晚高峰后再考虑长周期。</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:12px; border-top:1px solid var(--border-light);">
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                      <button type="button" class="promo-pill" data-copy-code={brand.promoCode}>
+                        优惠码: {brand.promoCode}
+                      </button>
+                      <span style="font-size:0.78rem; color:var(--text-muted);">{brand.promoNote}</span>
+                    </div>
+
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                      <a class="btn btn-outline" href={`/brands/${brand.slug}/`}>查看 {brand.name} 评测详情</a>
+                      <a
+                        class="btn btn-primary"
+                        href={brand.officialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer nofollow"
+                      >
+                        前往 {brand.name} 官网 ↗
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+
+        <!-- 5. Complete 12-Brand Database -->
+        <section class="ed-section" id="all-brands">
+          <h2 class="ed-h2">四、12 家机场完整品牌数据库</h2>
+          <p style="margin:0 0 16px; color:var(--text-secondary); font-size:0.92rem;">
+            完整收录边缘节点、极连云、光年梯、速界、快狸、可信云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速 12 家品牌，所有页面读取同一份统一数据。
+          </p>
+          <BrandFilterSection sectionId="home-all-brands" columns={2} />
+        </section>
+
+        <!-- 6. Horizontal Comparison Table -->
+        <section class="ed-section" id="compare-table">
+          <h2 class="ed-h2">五、机场节点横向对比表</h2>
+          <p style="margin:0 0 14px; color:var(--text-secondary); font-size:0.9rem;">
+            支持按全部品牌、IPLC、IEPL、BGP 中转、低价套餐、大流量套餐、月付套餐、年付套餐一键筛选对比；仅呈现固定参考资料，不设自动个性化匹配或虚构价格。
+          </p>
+          <HorizontalCompareTable />
+        </section>
+
+        <!-- 7. Node Price & Value Topic -->
+        <section class="ed-section" id="price-value">
+          <h2 class="ed-h2">六、节点价格与性价比专题</h2>
+          <p style="margin:0 0 16px; color:var(--text-secondary); font-size:0.9rem;">
+            基于 12 家品牌已整理套餐数据，按预算段、计费周期与流量规模梳理六大常见选购方向。
+          </p>
+          <div class="topic-matrix">
+            {priceValueTopics.map((item) => (
+              <article class="term-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                  <h3 style="margin:0; font-size:0.98rem; font-weight:800;">{item.title}</h3>
+                  <span class="badge badge-brand">{item.tag}</span>
+                </div>
+                <p style="margin:0 0 10px; font-size:0.85rem; color:var(--text-secondary);">{item.summary}</p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                  {item.links.map((lk) => (
+                    <a href={lk.href} style="font-size:0.82rem; font-weight:700; color:var(--brand-primary);">{lk.label} →</a>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <!-- 8. Network Line Technical Knowledge Base -->
+        <section class="ed-section" id="line-knowledge">
+          <h2 class="ed-h2">七、节点线路技术知识库（14 项核心术语与架构图）</h2>
+          <p style="margin:0 0 16px; color:var(--text-secondary); font-size:0.9rem;">
+            涵盖 IPLC/IEPL 专线、BGP 中转、流量倍率、TCP/RTT/TTFB 延迟指标以及住宅 IP 与海外出口节点概念。<a href="/node-lines/" style="color:var(--brand-primary); font-weight:700;">进入完整线路知识专题 →</a>
+          </p>
+
+          <figure style="margin:0 0 18px;">
+            <img
+              src="/images/diagrams/iplc-iepl-architecture.svg"
+              alt="IPLC 专线、IEPL 专线、BGP 中转与普通公网直连线路架构对比图"
+              width="920"
+              height="400"
+              loading="lazy"
+            />
+            <figcaption style="margin-top:6px; font-size:0.8rem; color:var(--text-muted);">
+              图 1：IPLC / IEPL 专线、BGP 三网优化中转与普通公网直连路由路径对比
+            </figcaption>
+          </figure>
+
+          <div class="terms-grid">
+            {NETWORK_TERMS.map((t) => (
+              <div class="term-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                  <a href={t.href} style="font-weight:800; font-size:0.93rem; color:var(--text-main);">{t.term}</a>
+                  <span class="badge badge-muted">{t.tag}</span>
+                </div>
+                <p style="margin:0; font-size:0.83rem; color:var(--text-secondary);">{t.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- 9. Node Testing & Quality Evaluation -->
+        <section class="ed-section" id="node-testing">
+          <h2 class="ed-h2">八、节点测试与质量判断方法</h2>
+          <div class="callout callout-warn">
+            <span class="callout-title">方法论说明</span>
+            <span>不同城市与电信/联通/移动宽带到同一节点的表现差异显著。本栏仅提供客观可复现的测试方法，不编造任何虚构测速图或统一评分。</span>
+          </div>
+
+          <div class="criteria-grid">
+            {TESTING_TOPICS.map((t) => (
+              <a class="criteria-item" href={t.href} style="display:block;">
+                <strong style="display:block; margin-bottom:4px; font-size:0.93rem; color:var(--brand-primary);">{t.title} →</strong>
+                <span style="font-size:0.84rem; color:var(--text-secondary);">{t.desc}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <!-- 10. Node Buying Guide -->
+        <section class="ed-section" id="buying-guide">
+          <h2 class="ed-h2">九、节点选购指南（10 大常见决策主题）</h2>
+          <p style="margin:0 0 14px; color:var(--text-secondary); font-size:0.9rem;">
+            从零基础选节点、月付年付对比到流量估算与避坑识别，点击进入对应详解文章。<a href="/guide/" style="color:var(--brand-primary); font-weight:700;">查看完整选购指南专题 →</a>
+          </p>
+          <div class="guide-list-grid">
+            {BUYING_GUIDE_TOPICS.map((g, idx) => (
+              <a class="guide-link-row" href={g.href}>
+                <span>{String(idx + 1).padStart(2, '0')}. {g.title}</span>
+                <span aria-hidden="true" style="color:var(--brand-primary);">→</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <!-- 11. FAQ -->
+        <section class="ed-section" id="faq">
+          <h2 class="ed-h2">十、常见问题（FAQ）</h2>
+          <div class="faq-list">
+            {HOME_FAQS.map((item, idx) => (
+              <details class="faq-item" open={idx === 0}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+          <p style="margin:14px 0 0; font-size:0.86rem;">
+            更多 8 大分类共 32 个深度问答请查看 <a href="/faq/" style="color:var(--brand-primary); font-weight:700;">机场节点 FAQ 完整知识库（32 题）→</a>
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <!-- Sticky Right TOC (TrialPick-inspired 本页导读) -->
+    <aside class="toc-aside" aria-label="本页导读">
+      <p class="toc-title">本页导读</p>
+      <ul class="toc-list">
+        {homeToc.map((item) => (
+          <li><a href={`#${item.id}`}>{item.label}</a></li>
+        ))}
+      </ul>
+
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-light); display:grid; gap:8px;">
+        <a class="btn btn-primary btn-sm" href="/brands/edgenova/">主推：边缘节点</a>
+        <a class="btn btn-outline btn-sm" href="/plans/">完整套餐对比表</a>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>

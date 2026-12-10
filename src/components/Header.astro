@@ -1,0 +1,82 @@
+---
+import { NAV_ITEMS, SITE } from '@data/site';
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string, children?: { href: string }[]) {
+  if (href === '/') return currentPath === '/';
+  if (currentPath.startsWith(href)) return true;
+  if (children?.some((c) => currentPath.startsWith(c.href))) return true;
+  return false;
+}
+---
+
+<header class="site-header" data-pagefind-ignore>
+  <div class="container header-inner">
+    <div class="header-left">
+      <a class="header-logo" href="/" aria-label={`${SITE.name} 首页`}>
+        <img src={SITE.logoLight} alt={`${SITE.name} ${SITE.enName} 品牌标志`} width="180" height="44" />
+      </a>
+      <a class="header-search-pill" href="/search/" aria-label="站内搜索节点与评测">
+        <span aria-hidden="true">⌕</span>
+        <span class="search-label">搜索节点 / 品牌 / 教程</span>
+      </a>
+    </div>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      {NAV_ITEMS.map((item) => (
+        <div class="nav-item">
+          <a
+            href={item.href}
+            class={`nav-link ${isActive(item.href, item.children) ? 'active' : ''}`}
+          >
+            <span>{item.label}</span>
+            {item.children && <span aria-hidden="true" style="font-size:0.72rem;">▾</span>}
+          </a>
+          {item.children && (
+            <div class="nav-dropdown" role="menu">
+              {item.children.map((sub) => (
+                <a href={sub.href} role="menuitem">{sub.label}</a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </nav>
+
+    <button
+      type="button"
+      class="mobile-menu-btn"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      id="mobile-menu-toggle"
+    >
+      导航菜单
+    </button>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-nav-drawer">
+    <nav aria-label="移动端导航">
+      {NAV_ITEMS.map((item) => (
+        <>
+          <a href={item.href}>{item.label}</a>
+          {item.children?.map((sub) => (
+            <a class="sub-link" href={sub.href}>└ {sub.label}</a>
+          ))}
+        </>
+      ))}
+      <a href="/plans/">套餐横向对比表</a>
+      <a href="/search/" style="color:var(--brand-primary);">站内全文搜索</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = drawer?.classList.toggle('open') ?? false;
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    toggleBtn.textContent = isOpen ? '关闭菜单' : '导航菜单';
+  });
+</script>

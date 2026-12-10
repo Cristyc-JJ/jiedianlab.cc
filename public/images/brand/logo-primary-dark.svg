@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" width="220" height="180" fill="none" role="img" aria-label="节点兰博 JiedianLab 深色主标志">
+  <rect x="74" y="16" width="72" height="72" rx="18" fill="#132230" stroke="#1E3A4C" stroke-width="1.5"/>
+  <path d="M90 64L102 38L116 58L130 34" stroke="#22D3EE" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M90 64L116 58" stroke="#67E8F9" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.65"/>
+  <circle cx="90" cy="64" r="4.8" fill="#0B131B" stroke="#22D3EE" stroke-width="2.2"/>
+  <circle cx="102" cy="38" r="4.8" fill="#06B6D4"/>
+  <circle cx="116" cy="58" r="4.8" fill="#22D3EE"/>
+  <circle cx="130" cy="34" r="5.5" fill="#B8F527"/>
+  <text x="110" y="128" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="26" font-weight="800" fill="#F4F7F9" letter-spacing="2">节点兰博</text>
+  <text x="110" y="152" text-anchor="middle" font-family="'Inter','Segoe UI',monospace" font-size="13" font-weight="700" fill="#22D3EE" letter-spacing="3">JIEDIANLAB</text>
+</svg>

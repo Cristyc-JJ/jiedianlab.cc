@@ -1,0 +1,115 @@
+---
+import { BRANDS } from '@data/brands';
+
+const filterDefs = [
+  { id: 'all', label: '全部品牌 (12)' },
+  { id: 'iplc', label: 'IPLC 专线' },
+  { id: 'iepl', label: 'IEPL 专线' },
+  { id: 'bgp', label: 'BGP 中转' },
+  { id: 'cheap', label: '低价套餐（≤¥18）' },
+  { id: 'high-traffic', label: '大流量套餐（≥500GB）' },
+  { id: 'monthly', label: '月付套餐' },
+  { id: 'annual', label: '年付套餐' },
+];
+
+function getRowTags(b: (typeof BRANDS)[number]): string[] {
+  const tags = ['all', 'monthly'];
+  if (b.lineCategories.includes('IPLC')) tags.push('iplc');
+  if (b.lineCategories.includes('IEPL')) tags.push('iepl');
+  if (b.lineCategories.includes('BGP')) tags.push('bgp');
+  if (b.startingMonthlyPrice <= 18) tags.push('cheap');
+  if (b.plans.some((p) => /500GB|600GB|900GB|1TB|1200GB/i.test(p.traffic))) tags.push('high-traffic');
+  if (b.plans.some((p) => p.cycle === 'annual') || Boolean(b.annualRefDisplay)) tags.push('annual');
+  return tags;
+}
+---
+
+<div data-horizontal-compare>
+  <div class="pill-tabs" role="tablist" aria-label="机场节点横向对比表筛选">
+    {filterDefs.map((f, idx) => (
+      <button
+        type="button"
+        class={`pill-tab ${idx === 0 ? 'active' : ''}`}
+        data-hc-filter={f.id}
+      >
+        {f.label}
+      </button>
+    ))}
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>品牌</th>
+          <th>推荐顺序</th>
+          <th>线路类型</th>
+          <th>协议</th>
+          <th>月流量</th>
+          <th>套餐价格</th>
+          <th>品牌详情</th>
+        </tr>
+      </thead>
+      <tbody>
+        {BRANDS.map((b) => (
+          <tr data-hc-row data-tags={getRowTags(b).join(',')}>
+            <td>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <img src={b.logoPath} alt={`${b.name} 品牌标识`} width="28" height="28" loading="lazy" style="border-radius:6px; flex-shrink:0;" />
+                <div>
+                  <a href={`/brands/${b.slug}/`} style="font-weight:800; color:var(--brand-primary);">{b.name}</a>
+                  <div style="font-size:0.75rem; color:var(--text-muted); font-family:var(--font-mono);">{b.enName}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class={`badge ${b.order === 1 ? 'badge-rank1' : b.order <= 3 ? 'badge-brand' : 'badge-muted'}`}>
+                第 {b.order} 位
+              </span>
+            </td>
+            <td style="font-weight:600;">{b.lineType}</td>
+            <td style="font-size:0.83rem; color:var(--text-secondary);">{b.protocols.join(' / ')}</td>
+            <td>{b.startingTrafficDisplay}</td>
+            <td>
+              <div style="font-weight:800; font-family:var(--font-mono); color:var(--brand-primary);">{b.startingMonthlyDisplay}</div>
+              {b.annualRefDisplay && (
+                <div style="font-size:0.74rem; color:var(--text-muted);">年付参考：{b.annualRefDisplay}</div>
+              )}
+            </td>
+            <td>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <a class="btn btn-outline btn-sm" href={`/brands/${b.slug}/`}>评测详情</a>
+                <a
+                  class="btn btn-primary btn-sm"
+                  href={b.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                >
+                  官网 ↗
+                </a>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-horizontal-compare]').forEach((wrap) => {
+    const btns = Array.from(wrap.querySelectorAll<HTMLButtonElement>('[data-hc-filter]'));
+    const rows = Array.from(wrap.querySelectorAll<HTMLTableRowElement>('[data-hc-row]'));
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tag = btn.dataset.hcFilter || 'all';
+        btns.forEach((b) => b.classList.toggle('active', b === btn));
+        rows.forEach((r) => {
+          const tags = (r.dataset.tags || '').split(',');
+          r.style.display = tag === 'all' || tags.includes(tag) ? '' : 'none';
+        });
+      });
+    });
+  });
+</script>

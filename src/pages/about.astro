@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title={`关于节点兰博（JiedianLab）｜${SITE.name} ${SITE.enName}`}
+  description="了解节点兰博（JiedianLab）的内容定位、12 家机场节点品牌统一数据库维护准则与客观核验原则。"
+  canonicalPath="/about/"
+>
+  <div class="container editorial-shell-2col">
+    <div class="editorial-main">
+      <div class="editorial-paper prose">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a><span>/</span><span>关于节点兰博</span>
+        </nav>
+        <h1 class="ed-h1">关于节点兰博（JiedianLab）</h1>
+        <p><strong>节点兰博（jiedianlab.cc）</strong>是专注机场节点推荐、节点推荐、梯子节点推荐、VPN 节点指南与跨境线路研究的独立中文编辑媒体与知识门户。</p>
+        <h2 class="ed-h2">一、核心内容原则</h2>
+        <ul>
+          <li><strong>统一品牌数据库：</strong>全站 12 家机场品牌的线路、协议、套餐与优惠码均读取自同一数据源，杜绝跨页价格冲突。</li>
+          <li><strong>真实透明核验：</strong>不编造测速成绩、评分、运营年限、用户评价或未确认的退款/试用条款；存在价格记录差异时明确标注并提示以官网实时结算页为准。</li>
+          <li><strong>品牌视觉规范：</strong>12 家机场品牌均采用一对一对应的品牌图标（WebP）与节点兰博原创编辑封面图，绝不混用或冒充其他站点测速截图。</li>
+          <li><strong>实用知识沉淀：</strong>持续维护 IPLC/IEPL/BGP 线路知识、节点质量判断方法与 Clash Verge Rev / Mihomo / Shadowrocket / sing-box 全平台教程。</li>
+        </ul>
+      </div>
+    </div>
+    <aside class="toc-aside">
+      <p class="toc-title">站点文档</p>
+      <ul class="toc-list">
+        <li><a href="/about/">关于节点兰博</a></li>
+        <li><a href="/contact/">联系我们</a></li>
+        <li><a href="/privacy/">隐私政策</a></li>
+        <li><a href="/terms/">服务条款</a></li>
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>

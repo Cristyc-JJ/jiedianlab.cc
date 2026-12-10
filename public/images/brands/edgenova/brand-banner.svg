@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" fill="none" role="img" aria-label="边缘节点（EdgeNova）品牌横幅图">
+  <defs>
+    <linearGradient id="ban-edgenova" x1="0" y1="0" x2="1200" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071520"/>
+      <stop offset="100%" stop-color="#0D2A3A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="380" rx="20" fill="url(#ban-edgenova)"/>
+  <g opacity="0.1" stroke="#06B6D4" stroke-width="1">
+    <path d="M0 76H1200M0 152H1200M0 228H1200M0 304H1200"/>
+    <path d="M120 0V380M240 0V380M360 0V380M480 0V380M600 0V380M720 0V380M840 0V380M960 0V380M1080 0V380"/>
+  </g>
+  <g transform="translate(360,-30)">
+    
+        <g opacity="0.32" stroke="#06B6D4" stroke-width="1.3">
+          <polygon points="560,70 615,102 615,166 560,198 505,166 505,102" fill="#06B6D4" fill-opacity="0.08"/>
+          <polygon points="670,134 725,166 725,230 670,262 615,230 615,166" fill="#B8F527" fill-opacity="0.08"/>
+          <polygon points="560,198 615,230 615,294 560,326 505,294 505,230" fill="none"/>
+          <line x1="440" y1="220" x2="560" y2="134" stroke="#B8F527" stroke-width="2"/>
+          <line x1="560" y1="134" x2="670" y2="198" stroke="#06B6D4" stroke-width="2"/>
+        </g>
+        <circle cx="560" cy="134" r="7" fill="#B8F527"/>
+        <circle cx="670" cy="198" r="6" fill="#06B6D4"/>
+        <circle cx="440" cy="220" r="5" fill="#F8FAFC"/>
+      
+  </g>
+  <rect x="56" y="46" width="176" height="32" rx="16" fill="#0B131B" fill-opacity="0.72" stroke="#06B6D4" stroke-opacity="0.7"/>
+  <text x="144" y="67" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#B8F527">NO.01 主推专线</text>
+  <text x="56" y="164" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="56" font-weight="800" fill="#F8FAFC">边缘节点 · EdgeNova</text>
+  <text x="56" y="216" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="22" font-weight="600" fill="#06B6D4">全线 IPLC 专线 ｜ 参考 200+ 节点 · 1x 倍率</text>
+  <text x="56" y="276" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#CBD5E1">节点兰博 JiedianLab 品牌档案 · 线路架构、协议兼容、套餐参考与选购分析</text>
+  <text x="56" y="340" font-family="'Inter',monospace" font-size="12" font-weight="700" fill="#06B6D4" letter-spacing="1.6">JIEDIANLAB.CC / BRANDS / EDGENOVA · EDITORIAL VISUAL</text>
+</svg>

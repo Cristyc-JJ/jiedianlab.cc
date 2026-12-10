@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PlanComparisonTable from '@components/PlanComparisonTable.astro';
+import { SITE } from '@data/site';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '机场节点套餐对比', item: `${SITE.url}/plans/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`机场节点价格对比：12 家品牌月付、年付与一次性套餐横评｜${SITE.name}`}
+  description="节点兰博统一机场节点价格对比表，按月付、年付、一次性套餐排序，清晰对比流量、倍率、线路架构与参考优惠码。"
+  canonicalPath="/plans/"
+  jsonLd={breadcrumbSchema}
+>
+  <div class="container editorial-shell-2col">
+    <div class="editorial-main">
+      <div class="editorial-paper">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a><span>/</span><span>机场节点套餐对比</span>
+        </nav>
+
+        <h1 class="ed-h1">12 家机场节点套餐横向对比（月付 → 年付 → 一次性）</h1>
+        <div class="meta-strip">
+          <span><strong>主关键词：</strong>机场节点价格对比 · 月付机场节点 · 年付机场节点</span>
+          <span>|</span>
+          <span><strong>最近核对：</strong>{SITE.updatedAt}</span>
+        </div>
+
+        <PlanComparisonTable />
+      </div>
+    </div>
+
+    <aside class="toc-aside" aria-label="关联入口">
+      <p class="toc-title">相关专题</p>
+      <ul class="toc-list">
+        <li><a href="/cheap-nodes/">便宜与高性价比节点</a></li>
+        <li><a href="/guides/monthly-vs-annual-plan/">月付与年付怎么选</a></li>
+        <li><a href="/guides/how-to-calculate-traffic/">套餐流量怎么计算</a></li>
+        <li><a href="/rankings/">节点推荐排行榜</a></li>
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" fill="none" role="img" aria-label="闪电鼠（ShanDianShu）品牌横幅图">
+  <defs>
+    <linearGradient id="ban-shandianshu" x1="0" y1="0" x2="1200" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A1610"/>
+      <stop offset="100%" stop-color="#332B19"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="380" rx="20" fill="url(#ban-shandianshu)"/>
+  <g opacity="0.1" stroke="#EAB308" stroke-width="1">
+    <path d="M0 76H1200M0 152H1200M0 228H1200M0 304H1200"/>
+    <path d="M120 0V380M240 0V380M360 0V380M480 0V380M600 0V380M720 0V380M840 0V380M960 0V380M1080 0V380"/>
+  </g>
+  <g transform="translate(360,-30)">
+    
+        <g opacity="0.4" fill="none">
+          <polyline points="540,95 650,95 585,205 685,205 550,350" stroke="#EAB308" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="585,205 735,140" stroke="#22D3EE" stroke-width="2" stroke-dasharray="6 5"/>
+        </g>
+        <circle cx="585" cy="205" r="8" fill="#22D3EE"/>
+        <circle cx="735" cy="140" r="6" fill="#EAB308"/>
+      
+  </g>
+  <rect x="56" y="46" width="176" height="32" rx="16" fill="#0B131B" fill-opacity="0.72" stroke="#EAB308" stroke-opacity="0.7"/>
+  <text x="144" y="67" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#22D3EE">NO.10 双入口专线</text>
+  <text x="56" y="164" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="56" font-weight="800" fill="#F8FAFC">闪电鼠 · ShanDianShu</text>
+  <text x="56" y="216" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="22" font-weight="600" fill="#EAB308">IEPL 双入口专线 ｜ 参考 110+ 节点 · 双入口冗余</text>
+  <text x="56" y="276" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#CBD5E1">节点兰博 JiedianLab 品牌档案 · 线路架构、协议兼容、套餐参考与选购分析</text>
+  <text x="56" y="340" font-family="'Inter',monospace" font-size="12" font-weight="700" fill="#EAB308" letter-spacing="1.6">JIEDIANLAB.CC / BRANDS / SHANDIANSHU · EDITORIAL VISUAL</text>
+</svg>

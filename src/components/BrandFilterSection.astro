@@ -1,0 +1,121 @@
+---
+import { BRANDS } from '@data/brands';
+import BrandCard from './BrandCard.astro';
+
+interface Props {
+  sectionId?: string;
+  columns?: 2 | 3;
+}
+
+const { sectionId = 'all-brands', columns = 2 } = Astro.props;
+---
+
+<div id={sectionId}>
+  <div class="filter-bar" role="search" aria-label="12 家机场节点品牌筛选">
+    <input
+      type="search"
+      class="filter-input"
+      id="brand-search-input"
+      placeholder="搜索品牌名、英文名或线路（如 边缘节点 / IPLC / IEPL）"
+      aria-label="搜索机场品牌"
+    />
+    <select class="filter-select" id="brand-line-filter" aria-label="按线路类型筛选">
+      <option value="all">全部线路架构</option>
+      <option value="IPLC">IPLC 专线</option>
+      <option value="IEPL">IEPL 专线</option>
+      <option value="BGP">BGP 中转</option>
+      <option value="HYBRID">组合 / 混合线路</option>
+    </select>
+    <select class="filter-select" id="brand-protocol-filter" aria-label="按支持协议筛选">
+      <option value="all">全部协议支持</option>
+      <option value="v2ray">V2Ray</option>
+      <option value="vless">VLESS</option>
+      <option value="trojan">Trojan</option>
+      <option value="shadowsocks">Shadowsocks</option>
+      <option value="hysteria">Hysteria 2</option>
+    </select>
+    <select class="filter-select" id="brand-price-filter" aria-label="按参考月付价格筛选">
+      <option value="all">全部起步价格</option>
+      <option value="18">¥18 / 月及以下</option>
+      <option value="22">¥22 / 月及以下</option>
+      <option value="25">¥25 / 月及以下</option>
+    </select>
+    <button type="button" class="btn btn-outline btn-sm" id="brand-filter-reset">重置</button>
+  </div>
+
+  <p id="brand-filter-count" style="margin:0 0 14px; font-size:0.84rem; color:var(--text-muted);">
+    统一品牌数据库当前展示 <strong>{BRANDS.length}</strong> 家机场节点品牌（按推荐顺序排列）
+  </p>
+
+  <div class={columns === 3 ? 'brands-grid-3' : 'brands-grid-2'} id="brands-grid">
+    {BRANDS.map((brand) => (
+      <BrandCard brand={brand} />
+    ))}
+  </div>
+
+  <div
+    id="brand-empty-state"
+    style="display:none; text-align:center; padding:28px 18px; background:var(--bg-subtle); border:1px solid var(--border-light); border-radius:12px; margin-top:14px;"
+  >
+    <p style="margin:0 0 10px; font-weight:700;">未找到符合当前筛选条件的机场节点品牌</p>
+    <button type="button" class="btn btn-primary btn-sm" id="brand-empty-reset">显示全部 12 家品牌</button>
+  </div>
+</div>
+
+<script>
+  const searchInput = document.getElementById('brand-search-input') as HTMLInputElement | null;
+  const lineSelect = document.getElementById('brand-line-filter') as HTMLSelectElement | null;
+  const protoSelect = document.getElementById('brand-protocol-filter') as HTMLSelectElement | null;
+  const priceSelect = document.getElementById('brand-price-filter') as HTMLSelectElement | null;
+  const resetBtn = document.getElementById('brand-filter-reset');
+  const emptyResetBtn = document.getElementById('brand-empty-reset');
+  const countEl = document.getElementById('brand-filter-count');
+  const emptyEl = document.getElementById('brand-empty-state');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-brand-card]'));
+
+  function applyBrandFilters() {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    const line = lineSelect?.value || 'all';
+    const proto = protoSelect?.value || 'all';
+    const maxPrice = priceSelect?.value && priceSelect.value !== 'all' ? Number(priceSelect.value) : Infinity;
+
+    let visible = 0;
+    for (const card of cards) {
+      const nameText = card.dataset.name || '';
+      const lines = (card.dataset.lines || '').split(',');
+      const protos = card.dataset.protocols || '';
+      const price = Number(card.dataset.price || 999);
+
+      const okSearch = !q || nameText.includes(q);
+      const okLine = line === 'all' || lines.includes(line);
+      const okProto = proto === 'all' || protos.includes(proto);
+      const okPrice = price <= maxPrice;
+
+      const show = okSearch && okLine && okProto && okPrice;
+      card.style.display = show ? '' : 'none';
+      if (show) visible += 1;
+    }
+
+    if (countEl) {
+      countEl.innerHTML = `当前筛选命中 <strong>${visible}</strong> / ${cards.length} 家机场节点品牌`;
+    }
+    if (emptyEl) {
+      emptyEl.style.display = visible === 0 ? 'block' : 'none';
+    }
+  }
+
+  function resetAll() {
+    if (searchInput) searchInput.value = '';
+    if (lineSelect) lineSelect.value = 'all';
+    if (protoSelect) protoSelect.value = 'all';
+    if (priceSelect) priceSelect.value = 'all';
+    applyBrandFilters();
+  }
+
+  searchInput?.addEventListener('input', applyBrandFilters);
+  lineSelect?.addEventListener('change', applyBrandFilters);
+  protoSelect?.addEventListener('change', applyBrandFilters);
+  priceSelect?.addEventListener('change', applyBrandFilters);
+  resetBtn?.addEventListener('click', resetAll);
+  emptyResetBtn?.addEventListener('click', resetAll);
+</script>

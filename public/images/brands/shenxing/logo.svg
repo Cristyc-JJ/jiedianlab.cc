@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" fill="none" role="img" aria-label="神行加速 ShenXing 原创品牌标识">
+  <defs>
+    <linearGradient id="g-shenxing" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A1219"/>
+      <stop offset="100%" stop-color="#331E30"/>
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" rx="18" fill="url(#g-shenxing)" stroke="#F43F5E" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="61" cy="19" r="5" fill="#38BDF8"/>
+  <path d="M16 61H64" stroke="#F43F5E" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="40" y="47" text-anchor="middle" font-family="'Inter','Segoe UI',sans-serif" font-size="25" font-weight="800" fill="#F8FAFC" letter-spacing="1">SX</text>
+  <text x="40" y="72" text-anchor="middle" font-family="'Inter',monospace" font-size="7.5" font-weight="700" fill="#F43F5E" letter-spacing="1.2">SHENXING</text>
+</svg>

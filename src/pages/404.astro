@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title={`页面未找到 (404)｜${SITE.name}`}
+  description="您访问的页面不存在，可返回节点兰博首页、查看 12 家机场节点评测或使用站内搜索。"
+  canonicalPath="/404/"
+  pagefindIgnore={true}
+  noindex={true}
+>
+  <div class="container" style="padding:48px 20px 64px;">
+    <div class="editorial-paper" style="text-align:center; max-width:680px; margin:0 auto;">
+      <span class="ed-eyebrow">HTTP 404 · NOT FOUND</span>
+      <h1 class="ed-h1">未找到您访问的页面</h1>
+      <p class="ed-lead">链接可能已调整或输入有误，请返回首页或进入以下栏目继续浏览。</p>
+      <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px;">
+        <a class="btn btn-primary" href="/">返回首页</a>
+        <a class="btn btn-outline" href="/rankings/">节点推荐榜</a>
+        <a class="btn btn-outline" href="/brands/">12 家品牌评测</a>
+        <a class="btn btn-outline" href="/search/">站内搜索</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

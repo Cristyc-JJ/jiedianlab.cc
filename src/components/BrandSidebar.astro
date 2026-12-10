@@ -1,0 +1,43 @@
+---
+import { BRANDS } from '@data/brands';
+
+interface Props {
+  activeSlug?: string;
+}
+
+const { activeSlug } = Astro.props;
+const topThree = BRANDS.slice(0, 3);
+const restNine = BRANDS.slice(3);
+---
+
+<aside class="sidebar-nav" aria-label="12 家机场品牌侧边目录">
+  <p class="sidebar-group-title">核心专题</p>
+  <ul class="sidebar-links">
+    <li><a href="/brands/" class={!activeSlug ? 'active' : ''}>全部 12 家品牌评测索引</a></li>
+    <li><a href="/rankings/">2026–2027 节点推荐榜</a></li>
+    <li><a href="/cheap-nodes/">高性价比与便宜节点</a></li>
+    <li><a href="/plans/">套餐价格横向对比表</a></li>
+  </ul>
+
+  <p class="sidebar-group-title">重点推荐 TOP 3</p>
+  <ul class="sidebar-links">
+    {topThree.map((b) => (
+      <li>
+        <a href={`/brands/${b.slug}/`} class={activeSlug === b.slug ? 'active' : ''}>
+          #{b.order} {b.name} {b.enName}
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <p class="sidebar-group-title">其余 9 家品牌档案</p>
+  <ul class="sidebar-links">
+    {restNine.map((b) => (
+      <li>
+        <a href={`/brands/${b.slug}/`} class={activeSlug === b.slug ? 'active' : ''}>
+          #{b.order} {b.name} {b.enName}
+        </a>
+      </li>
+    ))}
+  </ul>
+</aside>

@@ -1,0 +1,103 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandSidebar from '@components/BrandSidebar.astro';
+import { TOP_THREE_BRANDS } from '@data/brands';
+import { SITE } from '@data/site';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: 'VPN 节点专题', item: `${SITE.url}/vpn-nodes/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`2026–2027 VPN 节点推荐：海外出口节点、AI 与流媒体兼容性指南｜${SITE.name}`}
+  description="解析 2026–2027 VPN 节点推荐要点，涵盖香港/日本/新加坡/美国等海外出口节点特点、ChatGPT/Gemini/Claude 节点选择及 Netflix/YouTube 流媒体兼容性方法。"
+  canonicalPath="/vpn-nodes/"
+  jsonLd={breadcrumbSchema}
+>
+  <div class="container editorial-shell-3col">
+    <BrandSidebar />
+
+    <div class="editorial-main">
+      <div class="editorial-paper">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a><span>/</span><span>VPN 节点专题</span>
+        </nav>
+
+        <h1 class="ed-h1">2026–2027 VPN 节点推荐：海外出口地区与场景选择指南</h1>
+        <div class="meta-strip">
+          <span><strong>主关键词：</strong>VPN 节点推荐 · 海外出口节点 · ChatGPT 节点推荐 · Netflix 节点推荐</span>
+          <span>|</span>
+          <span><strong>最近更新：</strong>{SITE.updatedAt}</span>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">核心结论（Answer First）</span>
+          <span>选择 VPN 节点不能只看国家数量，而要将“跨境传输（IPLC/IEPL 专线优先）”与“海外出口地区（按用途匹配香港/日本/新加坡/美国）”分开规划，并通过客户端规则实现国内直连、海外按服务分流。</span>
+        </div>
+
+        <section class="ed-section" id="regions">
+          <h2 class="ed-h2">一、四大常用海外出口地区特点对比</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>海外出口地区</th>
+                  <th>物理延迟特征</th>
+                  <th>常见适用场景</th>
+                  <th>注意事项</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>香港节点</strong></td><td>国内华南/华东访问物理延迟最低</td><td>日常网页检索、办公协作、常规流媒体</td><td>部分 AI 平台不支持香港地区直接访问</td></tr>
+                <tr><td><strong>日本 / 新加坡节点</strong></td><td>延迟低且国际互联带宽充裕</td><td>AI 工具访问、跨区开发、日常主力兼顾</td><td>晚高峰建议优先选专线通道</td></tr>
+                <tr><td><strong>美国节点</strong></td><td>物理距离较远，基础 RTT 较高</td><td>北美服务、AI 工具、特定流媒体片库</td><td>对丢包更敏感，需低丢包专线保障</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="ed-section prose" id="ai-compat">
+          <h2 class="ed-h2">二、ChatGPT / Gemini / Claude 节点选择建议</h2>
+          <p>AI 平台通常会对出口地区与短时间跨国跳变进行风控校验。建议在 Clash Verge Rev、Mihomo 或 Shadowrocket 的分流规则中，为 AI 域名单独固定到一个低抖动的日本、新加坡、台湾或美国节点组，不要开启高频自动随机切换。</p>
+        </section>
+
+        <section class="ed-section prose" id="streaming-compat">
+          <h2 class="ed-h2">三、Netflix / YouTube 流媒体节点兼容性说明</h2>
+          <p>流媒体体验由两方面决定：一是出口 IP 是否满足目标平台地区策略（以各品牌官网节点说明为准，本站不虚构解锁承诺）；二是 1080P/4K 播放所需的持续低丢包吞吐能力。对于频繁观影用户，建议留意 1x 倍率及 200GB 以上月流量档位。</p>
+        </section>
+
+        <section class="ed-section" id="top-picks">
+          <h2 class="ed-h2">四、主力专线节点品牌入口</h2>
+          <div class="guide-list-grid">
+            {TOP_THREE_BRANDS.map((b) => (
+              <a class="guide-link-row" href={`/brands/${b.slug}/`}>
+                <span>#{b.order} {b.name}（{b.lineType} · {b.startingMonthlyDisplay}）</span>
+                <span>评测 →</span>
+              </a>
+            ))}
+            <a class="guide-link-row" href="/guides/airport-vs-vpn-difference/">
+              <span>机场节点与传统 VPN 有什么区别</span>
+              <span>阅读 →</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <aside class="toc-aside" aria-label="本页导读">
+      <p class="toc-title">本页导读</p>
+      <ul class="toc-list">
+        <li><a href="#regions">四大海外出口地区对比</a></li>
+        <li><a href="#ai-compat">AI 平台节点选择</a></li>
+        <li><a href="#streaming-compat">流媒体兼容性说明</a></li>
+        <li><a href="#top-picks">主力专线品牌入口</a></li>
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>

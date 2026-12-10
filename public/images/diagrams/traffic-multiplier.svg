@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" fill="none" role="img" aria-label="节点流量倍率与实际可用流量计算示意图">
+  <rect width="920" height="340" rx="18" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="36" y="44" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#101820">机场节点流量倍率计算示意（以 100GB 月流量为例）</text>
+  <text x="36" y="66" font-family="'Inter',monospace" font-size="12" fill="#0891B2">TRAFFIC MULTIPLIER · ACTUAL USABLE DATA COMPARISON</text>
+
+  <!-- 0.5x -->
+  <text x="36" y="122" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#101820">0.5x 低倍率节点</text>
+  <rect x="210" y="102" width="560" height="28" rx="6" fill="#0891B2"/>
+  <text x="786" y="122" font-family="'Inter',sans-serif" font-size="14" font-weight="700" fill="#0891B2">实际可用 200GB</text>
+
+  <!-- 1x -->
+  <text x="36" y="182" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#101820">1x 标准倍率（主流）</text>
+  <rect x="210" y="162" width="280" height="28" rx="6" fill="#0B131B"/>
+  <rect x="490" y="162" width="280" height="28" rx="6" fill="#E2E8F0"/>
+  <text x="786" y="182" font-family="'Inter',sans-serif" font-size="14" font-weight="700" fill="#101820">实际可用 100GB</text>
+
+  <!-- 2x -->
+  <text x="36" y="242" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#101820">2x 高成本专线</text>
+  <rect x="210" y="222" width="140" height="28" rx="6" fill="#F59E0B"/>
+  <rect x="350" y="222" width="420" height="28" rx="6" fill="#E2E8F0"/>
+  <text x="786" y="242" font-family="'Inter',sans-serif" font-size="14" font-weight="700" fill="#B45309">实际可用 50GB</text>
+
+  <text x="36" y="304" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#475569">说明：边缘节点、极连云、光年梯等参考资料标注为 1x 标准倍率，实际结算规则以各品牌官网为准。</text>
+</svg>

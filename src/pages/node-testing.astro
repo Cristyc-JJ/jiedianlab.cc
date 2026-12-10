@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandSidebar from '@components/BrandSidebar.astro';
+import { SITE } from '@data/site';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '节点测试与质量判断', item: `${SITE.url}/node-testing/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`节点测速指南：节点延迟、丢包率、抖动与晚高峰稳定性测试方法｜${SITE.name}`}
+  description="专业机场节点测速方法论：详解 TCP 延迟、RTT、TTFB、丢包率、Jitter 抖动、带宽与速度区别，以及晚高峰稳定性与 AI/流媒体兼容性判断。"
+  canonicalPath="/node-testing/"
+  jsonLd={breadcrumbSchema}
+>
+  <div class="container editorial-shell-3col">
+    <BrandSidebar />
+
+    <div class="editorial-main">
+      <div class="editorial-paper">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a><span>/</span><span>节点测试与质量判断</span>
+        </nav>
+
+        <h1 class="ed-h1">节点测试与质量判断方法：如何客观评估机场节点稳定性</h1>
+        <div class="meta-strip">
+          <span><strong>主关键词：</strong>节点测速 · 节点延迟 · 节点丢包率 · 晚高峰稳定性</span>
+          <span>|</span>
+          <span><strong>最近更新：</strong>{SITE.updatedAt}</span>
+        </div>
+
+        <div class="callout callout-warn">
+          <span class="callout-title">真实性声明</span>
+          <span>节点真实表现受本地城市、宽带运营商（电信/联通/移动）与测试时段高度影响。本专题仅介绍可复现的测试方法与判断逻辑，不展示任何虚构测速图或统一打分。</span>
+        </div>
+
+        <section class="ed-section prose" id="speed-method">
+          <h2 class="ed-h2">一、机场节点测速指南：单线程与多线程的区别</h2>
+          <p>日常打开网页、拉取代码库和加载流媒体主要依赖<strong>单线程连接速度</strong>，而很多测速脚本默认使用多线程并发拉满带宽。因此建议在本地分别观察单线程下载与真实视频 1080P/4K 拖动起播耗时。</p>
+        </section>
+
+        <section class="ed-section prose" id="latency-method">
+          <h2 class="ed-h2">二、节点延迟怎么测试（URL Test vs TCP vs ICMP）</h2>
+          <div class="table-wrap" style="margin-bottom:14px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>测试方式</th>
+                  <th>测量内容</th>
+                  <th>参考价值</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>URL Test（HTTP 连通测试）</strong></td><td>完整代理链路的请求与首包响应（接近 TTFB）</td><td>最贴近真实浏览器打开网页体感</td></tr>
+                <tr><td><strong>TCP Ping</strong></td><td>客户端到入口机房的 TCP 握手延迟</td><td>适合排查国内入口接入是否绕路</td></tr>
+                <tr><td><strong>ICMP Ping</strong></td><td>仅发回显包，无法经过代理协议</td><td>参考意义有限，且部分机房禁 Ping</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="ed-section prose" id="loss-method">
+          <h2 class="ed-h2">三、节点丢包率与抖动（Jitter）怎么判断</h2>
+          <p id="jitter-method">在 20:00–23:30 晚高峰连续进行 20–50 次 URL Test 或保持长连接会话（如 SSH / AI 流式输出）：若延迟稳定在相近区间且无超时，说明抖动与丢包极低；若数值在 60ms 与 600ms 间剧烈跳动甚至频繁 Timeout，说明链路存在明显拥堵或丢包。</p>
+        </section>
+
+        <section class="ed-section prose" id="bandwidth-vs-speed">
+          <h2 class="ed-h2">四、节点速度与带宽的区别</h2>
+          <p><strong>带宽</strong>指信道理论最大容量（如 1Gbps 端口），<strong>实际速度</strong>则是你单次连接在考虑延迟、丢包、拥塞控制算法与共享负载后的真实吞吐率。晚高峰共享用户增多时，端口总带宽再高，如果超售严重，单用户速度也会明显下滑。</p>
+        </section>
+      </div>
+    </div>
+
+    <aside class="toc-aside" aria-label="本页导读">
+      <p class="toc-title">本页导读</p>
+      <ul class="toc-list">
+        <li><a href="#speed-method">机场节点测速指南</a></li>
+        <li><a href="#latency-method">节点延迟测试方式</a></li>
+        <li><a href="#loss-method">丢包率与抖动判断</a></li>
+        <li><a href="#bandwidth-vs-speed">速度与带宽的区别</a></li>
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>

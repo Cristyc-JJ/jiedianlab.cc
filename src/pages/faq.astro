@@ -1,0 +1,97 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandSidebar from '@components/BrandSidebar.astro';
+import { FAQ_GROUPS, ALL_FAQS } from '@data/faq';
+import { SITE } from '@data/site';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '常见问题知识库 FAQ', item: `${SITE.url}/faq/` },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: ALL_FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<BaseLayout
+  title={`机场节点常见问题解答大全（32 个高频 FAQ）：选购、线路、测速与排错｜${SITE.name}`}
+  description="节点兰博 8 大分类共 32 个机场节点常见问题解答：涵盖机场节点选购、IPLC/IEPL/BGP 线路、节点测速、月付年付、Clash/Shadowrocket 客户端、ChatGPT/Netflix 及安全排查。"
+  canonicalPath="/faq/"
+  jsonLd={[breadcrumbSchema, faqSchema]}
+>
+  <div class="container editorial-shell-3col">
+    <BrandSidebar />
+
+    <div class="editorial-main">
+      <div class="editorial-paper">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a><span>/</span><span>常见问题知识库（{ALL_FAQS.length} 题）</span>
+        </nav>
+
+        <h1 class="ed-h1">机场节点常见问题知识库（8 大分类 · 共 {ALL_FAQS.length} 个深度问答）</h1>
+        <div class="meta-strip">
+          <span><strong>覆盖主题：</strong>选购 · 线路协议 · 节点测速 · 套餐流量 · 客户端 · AI/流媒体 · 地区 · 安全排查</span>
+          <span>|</span>
+          <span><strong>最近更新：</strong>{SITE.updatedAt}</span>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">使用说明</span>
+          <span>下方 {ALL_FAQS.length} 个问答全部围绕用户真实搜索问题整理，坚持不承诺 100% 永久稳定或永久解锁，所有答案均提供原理说明、适用条件与可落地排查步骤。</span>
+        </div>
+
+        <div class="pill-tabs" style="margin-bottom:22px;">
+          {FAQ_GROUPS.map((group) => (
+            <a class="pill-tab" href={`#group-${group.id}`}>{group.code}. {group.title}（{group.items.length}）</a>
+          ))}
+        </div>
+
+        {FAQ_GROUPS.map((group) => (
+          <section class="ed-section" id={`group-${group.id}`}>
+            <h2 class="ed-h2">{group.code}. {group.title}</h2>
+            <p style="margin:0 0 14px; font-size:0.88rem; color:var(--text-secondary);">{group.desc}</p>
+            <div class="faq-list">
+              {group.items.map((item, idx) => (
+                <details class="faq-item" id={item.id} open={idx === 0}>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                  {item.relatedHref && item.relatedLabel && (
+                    <p style="margin-top:8px;">
+                      <a href={item.relatedHref} style="color:var(--brand-primary); font-weight:700; font-size:0.84rem;">
+                        延伸阅读：{item.relatedLabel} →
+                      </a>
+                    </p>
+                  )}
+                </details>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+
+    <aside class="toc-aside" aria-label="FAQ 分类目录">
+      <p class="toc-title">FAQ 分类目录</p>
+      <ul class="toc-list">
+        {FAQ_GROUPS.map((g) => (
+          <li><a href={`#group-${g.id}`}>{g.code}. {g.title}（{g.items.length}）</a></li>
+        ))}
+      </ul>
+      <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border-light); display:grid; gap:8px;">
+        <a class="btn btn-primary btn-sm" href="/brands/edgenova/">主推：边缘节点</a>
+        <a class="btn btn-outline btn-sm" href="/guides/">全部深度指南</a>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>

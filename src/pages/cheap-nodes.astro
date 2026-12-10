@@ -1,0 +1,110 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandSidebar from '@components/BrandSidebar.astro';
+import { BRANDS } from '@data/brands';
+import { SITE } from '@data/site';
+
+const budgetBrands = [...BRANDS].sort((a, b) => a.startingMonthlyPrice - b.startingMonthlyPrice || a.order - b.order);
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '高性价比与便宜机场节点', item: `${SITE.url}/cheap-nodes/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`2026–2027 便宜机场节点与高性价比梯子节点推荐｜${SITE.name}`}
+  description="汇总 ¥15–¥22/月起步的便宜机场节点与高性价比梯子节点，按真实月付参考价格、流量倍率与专线架构横向对比，助你避开低价超售陷阱。"
+  canonicalPath="/cheap-nodes/"
+  jsonLd={breadcrumbSchema}
+>
+  <div class="container editorial-shell-3col">
+    <BrandSidebar />
+
+    <div class="editorial-main">
+      <div class="editorial-paper">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a><span>/</span><span>高性价比与便宜机场节点</span>
+        </nav>
+
+        <h1 class="ed-h1">2026–2027 便宜机场节点与高性价比梯子节点专题</h1>
+        <div class="meta-strip">
+          <span><strong>专题定位：</strong>便宜机场节点 · 高性价比梯子节点 · 月付节点推荐</span>
+          <span>|</span>
+          <span><strong>最近核对：</strong>{SITE.updatedAt}</span>
+        </div>
+
+        <div class="callout">
+          <span class="callout-title">核心结论（Answer First）</span>
+          <span>低预算选机场节点应遵循“¥15–¥22 月付起步 + 核对 1x 倍率 + 先月付实测”原则。本站数据库内最低起步为 ¥15/月（快狸 50GB / 可信云 60GB），¥18/月档可接入 IPLC 专线（极连云 100GB / 光年梯 110GB），¥22/月档可选主推全线 IPLC 的边缘节点（120GB）。</span>
+        </div>
+
+        <section class="ed-section" id="price-ranking">
+          <h2 class="ed-h2">一、12 家机场按月付起步价横向排序</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>品牌</th>
+                  <th>月付起步</th>
+                  <th>参考流量</th>
+                  <th>线路类型</th>
+                  <th>流量倍率</th>
+                  <th>参考优惠码</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                {budgetBrands.map((b) => (
+                  <tr>
+                    <td><a href={`/brands/${b.slug}/`} style="font-weight:800; color:var(--brand-primary);">{b.name}</a></td>
+                    <td style="font-family:var(--font-mono); font-weight:800; color:var(--brand-primary);">{b.startingMonthlyDisplay}</td>
+                    <td>{b.startingTrafficDisplay}</td>
+                    <td>{b.lineType}</td>
+                    <td>{b.multiplier}</td>
+                    <td><button type="button" class="promo-pill" data-copy-code={b.promoCode}>{b.promoCode}</button></td>
+                    <td><a class="btn btn-outline btn-sm" href={`/brands/${b.slug}/`}>评测</a></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="ed-section" id="avoid-traps">
+          <h2 class="ed-h2">二、如何识别不合理低价套餐（避坑清单）</h2>
+          <div class="prose">
+            <ul>
+              <li><strong>警惕“几元无限流量专线”：</strong>IPLC/IEPL 专线与优质 BGP 入口存在明确带宽成本，过度低价往往伴随严重超售或晚高峰无法连通。</li>
+              <li><strong>核对隐性高倍率：</strong>标称 200GB 却采用 2x–3x 扣费的节点，实际可用量远低于 1x 倍率的 100GB 套餐。</li>
+              <li><strong>先月付、后年付：</strong>即使年付折合月均更低，也应先花 ¥15–¥22 实测 1 个月本地宽带晚高峰表现。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="ed-section" id="related">
+          <h2 class="ed-h2">三、关联深度阅读</h2>
+          <div class="guide-list-grid">
+            <a class="guide-link-row" href="/plans/"><span>12 家机场完整套餐对比表</span><span>→</span></a>
+            <a class="guide-link-row" href="/guides/monthly-vs-annual-plan/"><span>机场月付与年付怎么选</span><span>→</span></a>
+            <a class="guide-link-row" href="/guides/what-is-node-multiplier/"><span>节点倍率 0.5x / 1x / 2x 计算</span><span>→</span></a>
+            <a class="guide-link-row" href="/rankings/"><span>2026–2027 节点推荐排行榜</span><span>→</span></a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <aside class="toc-aside" aria-label="本页导读">
+      <p class="toc-title">本页导读</p>
+      <ul class="toc-list">
+        <li><a href="#price-ranking">月付起步价横向排序</a></li>
+        <li><a href="#avoid-traps">识别不合理低价陷阱</a></li>
+        <li><a href="#related">关联深度阅读</a></li>
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>

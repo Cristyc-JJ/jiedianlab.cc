@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" fill="none" role="img" aria-label="大佬云（DaLaoYun）品牌视觉封面图">
+  <defs>
+    <linearGradient id="cov-dalaoyun" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#161422"/>
+      <stop offset="100%" stop-color="#292440"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#cov-dalaoyun)"/>
+  <g opacity="0.1" stroke="#A78BFA" stroke-width="1">
+    <path d="M0 90H800M0 180H800M0 270H800M0 360H800"/>
+    <path d="M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450"/>
+  </g>
+  
+        <g opacity="0.38" stroke="#A78BFA" stroke-width="1.6">
+          <line x1="620" y1="215" x2="510" y2="120"/>
+          <line x1="620" y1="215" x2="735" y2="125"/>
+          <line x1="620" y1="215" x2="505" y2="310"/>
+          <line x1="620" y1="215" x2="740" y2="305"/>
+          <circle cx="620" cy="215" r="52" fill="#A78BFA" fill-opacity="0.12"/>
+        </g>
+        <circle cx="620" cy="215" r="9" fill="#38BDF8"/>
+        <circle cx="510" cy="120" r="6" fill="#A78BFA"/>
+        <circle cx="735" cy="125" r="6" fill="#A78BFA"/>
+        <circle cx="505" cy="310" r="6" fill="#A78BFA"/>
+        <circle cx="740" cy="305" r="6" fill="#A78BFA"/>
+      
+  <rect x="42" y="42" width="166" height="32" rx="16" fill="#0B131B" fill-opacity="0.7" stroke="#A78BFA" stroke-opacity="0.7"/>
+  <text x="125" y="63" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#38BDF8">NO.08 大规模节点</text>
+  <text x="42" y="168" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="54" font-weight="800" fill="#F8FAFC">大佬云</text>
+  <text x="44" y="210" font-family="'Inter','Segoe UI',monospace" font-size="22" font-weight="700" fill="#A78BFA" letter-spacing="2">DALAOYUN</text>
+  <rect x="42" y="254" width="330" height="44" rx="10" fill="#0B131B" fill-opacity="0.65" stroke="#A78BFA" stroke-opacity="0.4"/>
+  <text x="60" y="281" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#E2E8F0">多线 IEPL + 多地 BGP</text>
+  <text x="44" y="336" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#9FB3C8">参考 180+ 节点 · 多入口</text>
+  <line x1="42" y1="388" x2="758" y2="388" stroke="#A78BFA" stroke-opacity="0.25"/>
+  <text x="42" y="418" font-family="'Inter',monospace" font-size="12" font-weight="700" fill="#A78BFA" letter-spacing="1.5">JIEDIANLAB.CC · ORIGINAL EDITORIAL VISUAL</text>
+</svg>

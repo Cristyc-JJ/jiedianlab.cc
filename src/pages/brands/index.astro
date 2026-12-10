@@ -1,0 +1,60 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandSidebar from '@components/BrandSidebar.astro';
+import BrandFilterSection from '@components/BrandFilterSection.astro';
+import { BRANDS } from '@data/brands';
+import { SITE } from '@data/site';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '品牌评测库', item: `${SITE.url}/brands/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`机场节点测评库：12 家主流品牌档案、线路与套餐评测｜${SITE.name}`}
+  description="节点兰博统一整理的 12 家机场节点测评与 VPN 节点评测数据库，支持按 IPLC/IEPL/BGP 线路、协议与月付预算实时筛选。"
+  canonicalPath="/brands/"
+  jsonLd={breadcrumbSchema}
+>
+  <div class="container editorial-shell-3col">
+    <BrandSidebar />
+
+    <div class="editorial-main">
+      <div class="editorial-paper">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a><span>/</span><span>品牌深度评测库</span>
+        </nav>
+
+        <h1 class="ed-h1">2026–2027 机场节点测评库（12 家品牌完整档案）</h1>
+        <div class="meta-strip">
+          <span><strong>主关键词：</strong>机场节点测评 · VPN 节点评测 · 梯子节点评测</span>
+          <span>|</span>
+          <span><strong>收录数量：</strong>{BRANDS.length} 家品牌</span>
+          <span>|</span>
+          <span><strong>最近核对：</strong>{SITE.updatedAt}</span>
+        </div>
+
+        <p class="ed-lead">
+          边缘节点、极连云、光年梯位列本站前三重点推荐，其余九家均提供完整的独立评测页、线路说明、套餐参考、优惠码与官网入口。
+        </p>
+
+        <BrandFilterSection sectionId="brands-page-directory" columns={2} />
+      </div>
+    </div>
+
+    <aside class="toc-aside" aria-label="关联入口">
+      <p class="toc-title">快捷跳转</p>
+      <ul class="toc-list">
+        <li><a href="/rankings/">8 大节点推荐榜</a></li>
+        <li><a href="/plans/">套餐横向对比表</a></li>
+        <li><a href="/cheap-nodes/">高性价比与低价节点</a></li>
+        <li><a href="/node-lines/">IPLC / IEPL 线路知识</a></li>
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>

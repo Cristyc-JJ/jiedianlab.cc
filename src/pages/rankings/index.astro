@@ -1,0 +1,59 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import RankingTabs from '@components/RankingTabs.astro';
+import HorizontalCompareTable from '@components/HorizontalCompareTable.astro';
+import { SITE } from '@data/site';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '机场节点排行榜', item: `${SITE.url}/rankings/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`2026–2027 机场节点排行榜与梯子节点推荐榜（8 大维度）｜${SITE.name}`}
+  description="节点兰博 8 大独立维度机场节点排行榜：综合推荐、高速节点、稳定推荐、高性价比、便宜入门、IPLC 专线、IEPL 专线与新手推荐。"
+  canonicalPath="/rankings/"
+  jsonLd={breadcrumbSchema}
+>
+  <div class="container editorial-shell-2col">
+    <div class="editorial-main">
+      <div class="editorial-paper">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a><span>/</span><span>机场节点排行榜</span>
+        </nav>
+
+        <h1 class="ed-h1">2026–2027 机场节点排行榜与梯子节点推荐榜</h1>
+        <div class="meta-strip">
+          <span><strong>主关键词：</strong>梯子节点推荐 · 机场节点排行榜 · 2026–2027 节点推荐</span>
+          <span>|</span>
+          <span><strong>榜单维度：</strong>8 个独立筛选榜单</span>
+        </div>
+
+        <section class="ed-section" id="boards">
+          <h2 class="ed-h2">一、按场景切换 8 大独立节点排行榜</h2>
+          <RankingTabs />
+        </section>
+
+        <section class="ed-section" id="master-table">
+          <h2 class="ed-h2">二、12 家品牌横向参数总表</h2>
+          <HorizontalCompareTable />
+        </section>
+      </div>
+    </div>
+
+    <aside class="toc-aside" aria-label="本页导读">
+      <p class="toc-title">本页导读</p>
+      <ul class="toc-list">
+        <li><a href="#boards">8 大独立节点排行榜</a></li>
+        <li><a href="#master-table">12 家横向参数总表</a></li>
+        <li><a href="/plans/">套餐周期对比表</a></li>
+        <li><a href="/cheap-nodes/">高性价比节点专题</a></li>
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>

@@ -1,0 +1,121 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BrandSidebar from '@components/BrandSidebar.astro';
+import { GUIDES, GUIDE_CATEGORIES } from '@data/guides';
+import { SITE } from '@data/site';
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: '全部专题文章', item: `${SITE.url}/guides/` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`机场节点知识库与客户端教程大全（${GUIDES.length} 篇深度文章）｜${SITE.name}`}
+  description="节点兰博（JiedianLab）原创专题文章库：覆盖机场节点推荐、IPLC/IEPL/BGP 线路科普、节点测速、Clash Verge Rev/Mihomo/Shadowrocket 客户端教程、ChatGPT/Netflix 及跨境办公指南。"
+  canonicalPath="/guides/"
+  jsonLd={breadcrumbSchema}
+>
+  <div class="container editorial-shell-3col">
+    <BrandSidebar />
+
+    <div class="editorial-main">
+      <div class="editorial-paper">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a><span>/</span><span>专题文章与知识库</span>
+        </nav>
+
+        <h1 class="ed-h1">机场节点知识库与客户端教程（{GUIDES.length} 篇专题）</h1>
+        <div class="meta-strip">
+          <span><strong>内容结构：</strong>Answer-First 直给结论 · 品牌内链 · 线路与客户端实战</span>
+          <span>|</span>
+          <span><strong>最近更新：</strong>{SITE.updatedAt}</span>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:18px;">
+          <div class="pill-tabs" style="margin-bottom:0;">
+            <button type="button" class="pill-tab active" data-guide-cat="all">全部专题 ({GUIDES.length})</button>
+            {GUIDE_CATEGORIES.map((cat) => (
+              <button type="button" class="pill-tab" data-guide-cat={cat}>{cat}</button>
+            ))}
+          </div>
+          <input
+            type="search"
+            id="guide-search-input"
+            class="filter-input"
+            style="max-width:260px;"
+            placeholder="筛选文章标题或关键词..."
+            aria-label="筛选知识库文章"
+          />
+        </div>
+
+        <div class="brands-grid-2" id="guides-grid">
+          {GUIDES.map((g) => (
+            <article
+              class="brand-card"
+              data-guide-card
+              data-cat={g.category}
+              data-search={`${g.title} ${g.description} ${g.keywords.join(' ')}`.toLowerCase()}
+            >
+              <div class="brand-card-body">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <span class="badge badge-brand">{g.category}</span>
+                  <span style="font-size:0.76rem; color:var(--text-muted); font-family:var(--font-mono);">约 {g.readMinutes} 分钟</span>
+                </div>
+                <h2 style="margin:0; font-size:1.02rem; line-height:1.38;">
+                  <a href={`/guides/${g.slug}/`}>{g.title}</a>
+                </h2>
+                <p style="margin:0; font-size:0.85rem; color:var(--text-secondary);">{g.description}</p>
+                <div style="margin-top:auto; padding-top:10px; border-top:1px solid var(--border-light); display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:0.76rem; color:var(--text-muted);">更新：{g.updatedAt}</span>
+                  <a href={`/guides/${g.slug}/`} style="font-size:0.84rem; font-weight:700; color:var(--brand-primary);">阅读全文 →</a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <aside class="toc-aside" aria-label="专题入口">
+      <p class="toc-title">核心专题集群</p>
+      <ul class="toc-list">
+        <li><a href="/guide/">节点选购完整指南</a></li>
+        <li><a href="/node-lines/">IPLC / IEPL 线路专题</a></li>
+        <li><a href="/node-testing/">节点测速与质量判断</a></li>
+        <li><a href="/clients/">客户端订阅教程</a></li>
+        <li><a href="/vpn-nodes/">VPN 节点与场景兼容</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <script>
+    const catBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-guide-cat]'));
+    const searchEl = document.getElementById('guide-search-input') as HTMLInputElement | null;
+    const guideCards = Array.from(document.querySelectorAll<HTMLElement>('[data-guide-card]'));
+    let activeCat = 'all';
+
+    function filterGuides() {
+      const q = (searchEl?.value || '').trim().toLowerCase();
+      for (const card of guideCards) {
+        const okCat = activeCat === 'all' || card.dataset.cat === activeCat;
+        const okQ = !q || (card.dataset.search || '').includes(q);
+        card.style.display = okCat && okQ ? '' : 'none';
+      }
+    }
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.guideCat || 'all';
+        catBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        filterGuides();
+      });
+    });
+
+    searchEl?.addEventListener('input', filterGuides);
+  </script>
+</BaseLayout>

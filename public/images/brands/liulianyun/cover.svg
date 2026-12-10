@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" fill="none" role="img" aria-label="榴莲云（LiuLianYun）品牌视觉封面图">
+  <defs>
+    <linearGradient id="cov-liulianyun" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141B12"/>
+      <stop offset="100%" stop-color="#24351E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#cov-liulianyun)"/>
+  <g opacity="0.1" stroke="#84CC16" stroke-width="1">
+    <path d="M0 90H800M0 180H800M0 270H800M0 360H800"/>
+    <path d="M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450"/>
+  </g>
+  
+        <g opacity="0.36" stroke="#84CC16" stroke-width="1.5" fill="none">
+          <polygon points="620,86 730,175 688,325 552,325 510,175" fill="#84CC16" fill-opacity="0.09"/>
+          <line x1="620" y1="86" x2="688" y2="325" stroke="#2DD4BF"/>
+          <line x1="620" y1="86" x2="552" y2="325"/>
+          <line x1="510" y1="175" x2="730" y2="175" stroke-dasharray="4 4"/>
+        </g>
+        <circle cx="620" cy="86" r="7" fill="#2DD4BF"/>
+        <circle cx="730" cy="175" r="6" fill="#84CC16"/>
+      
+  <rect x="42" y="42" width="166" height="32" rx="16" fill="#0B131B" fill-opacity="0.7" stroke="#84CC16" stroke-opacity="0.7"/>
+  <text x="125" y="63" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#2DD4BF">NO.11 组合专线</text>
+  <text x="42" y="168" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="54" font-weight="800" fill="#F8FAFC">榴莲云</text>
+  <text x="44" y="210" font-family="'Inter','Segoe UI',monospace" font-size="22" font-weight="700" fill="#84CC16" letter-spacing="2">LIULIANYUN</text>
+  <rect x="42" y="254" width="330" height="44" rx="10" fill="#0B131B" fill-opacity="0.65" stroke="#84CC16" stroke-opacity="0.4"/>
+  <text x="60" y="281" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#E2E8F0">IPLC / IEPL 组合线路</text>
+  <text x="44" y="336" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#9FB3C8">参考 120+ 节点 · 双专线组合</text>
+  <line x1="42" y1="388" x2="758" y2="388" stroke="#84CC16" stroke-opacity="0.25"/>
+  <text x="42" y="418" font-family="'Inter',monospace" font-size="12" font-weight="700" fill="#84CC16" letter-spacing="1.5">JIEDIANLAB.CC · ORIGINAL EDITORIAL VISUAL</text>
+</svg>

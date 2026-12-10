@@ -1,0 +1,7 @@
+# jiedianlab.cc - Production Robots Configuration
+# Full search engine crawling & indexing enabled for Google, Bing, and all crawlers.
+User-agent: *
+Allow: /
+
+Sitemap: https://jiedianlab.cc/sitemap-index.xml
+Sitemap: https://jiedianlab.cc/sitemap-0.xml

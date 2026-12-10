@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" fill="none" role="img" aria-label="可信云（Kosing Cloud）品牌视觉封面图">
+  <defs>
+    <linearGradient id="cov-kosing" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F1B18"/>
+      <stop offset="100%" stop-color="#18342C"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#cov-kosing)"/>
+  <g opacity="0.1" stroke="#10B981" stroke-width="1">
+    <path d="M0 90H800M0 180H800M0 270H800M0 360H800"/>
+    <path d="M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450"/>
+  </g>
+  
+        <g opacity="0.36" fill="none">
+          <path d="M620 88L716 128V224C716 286 672 332 620 352C568 332 524 286 524 224V128L620 88Z" fill="#10B981" fill-opacity="0.1" stroke="#10B981" stroke-width="2"/>
+          <path d="M620 128L682 154V218C682 260 654 292 620 306C586 292 558 260 558 218V154L620 128Z" stroke="#A3E635" stroke-width="1.4" stroke-dasharray="5 5"/>
+        </g>
+        <circle cx="620" cy="212" r="8" fill="#A3E635"/>
+      
+  <rect x="42" y="42" width="166" height="32" rx="16" fill="#0B131B" fill-opacity="0.7" stroke="#10B981" stroke-opacity="0.7"/>
+  <text x="125" y="63" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#A3E635">NO.06 均衡性价比</text>
+  <text x="42" y="168" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="54" font-weight="800" fill="#F8FAFC">可信云</text>
+  <text x="44" y="210" font-family="'Inter','Segoe UI',monospace" font-size="22" font-weight="700" fill="#10B981" letter-spacing="2">KOSING CLOUD</text>
+  <rect x="42" y="254" width="330" height="44" rx="10" fill="#0B131B" fill-opacity="0.65" stroke="#10B981" stroke-opacity="0.4"/>
+  <text x="60" y="281" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#E2E8F0">IEPL 专线 · VLESS / Trojan</text>
+  <text x="44" y="336" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#9FB3C8">参考 110+ 节点 · ¥15 起</text>
+  <line x1="42" y1="388" x2="758" y2="388" stroke="#10B981" stroke-opacity="0.25"/>
+  <text x="42" y="418" font-family="'Inter',monospace" font-size="12" font-weight="700" fill="#10B981" letter-spacing="1.5">JIEDIANLAB.CC · ORIGINAL EDITORIAL VISUAL</text>
+</svg>
