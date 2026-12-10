@@ -3,5 +3,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://jiedianlab.cc/sitemap.xml
 Sitemap: https://jiedianlab.cc/sitemap-index.xml
-Sitemap: https://jiedianlab.cc/sitemap-0.xml

@@ -11,12 +11,7 @@ export default defineConfig({
         !page.endsWith('/404/') &&
         !page.endsWith('/404.html') &&
         !page.endsWith('/search/'),
-      i18n: {
-        defaultLocale: 'zh-CN',
-        locales: {
-          'zh-CN': 'zh-CN',
-        },
-      },
+      lastmod: new Date(),
     }),
   ],
   build: {
