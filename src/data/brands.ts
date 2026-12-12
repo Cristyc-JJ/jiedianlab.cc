@@ -267,7 +267,7 @@ export const BRANDS: Brand[] = [
     onetimeRefDisplay: '独享私人专线 ¥680 / 月',
     promoCode: 'GNT80',
     promoNote: '8 折优惠码 GNT80，支持叠加 1 年 8 折 / 2 年 7 折 / 3 年 6 折长周期优惠',
-    officialUrl: 'https://Rumors.gntaff.com/#/?code=5bgItxnH',
+    officialUrl: 'https://gnt001.gntvipaff.cc/#/?code==5bgItxnH',
     logoPath: '/images/brands/lightyear/logo.webp',
     coverPath: '/images/brands/lightyear/cover.svg',
     bannerPath: '/images/brands/lightyear/brand-banner.svg',
